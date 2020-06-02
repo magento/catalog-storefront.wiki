@@ -43,6 +43,22 @@ Approach for introducing back office APIs
 ## Setup
 Add parameter in evn.php.
 ```
+'catalog-store-front' => [
+    'connections' => [
+        'default' => [
+            'protocol' => 'http',
+            'hostname' => 'localhost',
+            'port' => '9200',
+            'username' => '',
+            'password' => '',
+            'timeout' => 3
+        ]
+    ],
+    'timeout' => 60,
+    'alias_name' => 'catalog_storefront',
+    'source_prefix' => 'catalog_storefront_v',
+    'source_current_version' => 1
+],
 'queue' => [
     'amqp' => [
         'host' => 'localhost',
