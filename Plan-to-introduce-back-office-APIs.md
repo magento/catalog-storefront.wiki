@@ -31,7 +31,16 @@ Approach for introducing back office APIs
 * All data added to back office API should be exposed in GraphQl
 * Currently storefront operates on IDs, we may want to revise this in the future back office API should return both in intermediate state
 
-Setup
+## Branches (for ECP-513, later may change)
+* https://github.com/magento/catalog-storefront ecp-513
+* https://github.com/magento/catalog-storefront-ee develop
+* https://github.com/magento/saas-export ECP-513
+* https://github.com/magento-architects/magento2ce 2.3.4-develop-storefront
+* https://github.com/magento-architects/magento2ee 2.3.4-develop-storefront
+* https://github.com/magento-architects/magento-services-connector master
+* https://github.com/magento-architects/data-solutions-services-id master
+
+## Setup
 Add parameter in evn.php.
 ```
 'queue' => [
