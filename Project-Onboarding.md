@@ -24,9 +24,7 @@ Add environment variable `GITHUB_TOKEN` to access necessary repositories: `expor
 * Make sure Docker has at least 6GB of RAM.
 * Skip step 1 about "application template". This repo is a ready project.
 * `auth.json` is not needed for ECP project, skip this step.
-* For `composer install`:
-   * Using `--ignore-platform-reqs` is ok on this stage if not all requirements are covered. Purpose of this step is to install `ece-tools`, so platform requirements should satisfy at least `ece-tools`.
-   * This step will clone all specified Magento repos (see `.magento.env.yaml` or `composer.json`), this may take a while.
+* `composer install` clones all specified Magento repos (see [.magento.env.yaml](https://github.com/magento-architects/storefront-cloud-project/blob/production/.magento.env.yaml) or [composer.json](https://github.com/magento-architects/storefront-cloud-project/blob/production/composer.json)), this may take a while.
 
 3. Add `127.0.0.1 magento2.docker` to hosts file
 
@@ -45,7 +43,7 @@ echo 'export GITHUB_TOKEN=<your_token>' >> ~/.bash_profile
 source ~/.bash_profile
 
 # Build project
-composer install --ignore-platform-reqs
+composer install
 ./vendor/bin/ece-docker build:compose --mode=developer --sync-engine=mutagen --with-cron
 
 # Start DevBox
