@@ -24,6 +24,6 @@ docker-compose up -d
 docker-compose run deploy cloud-deploy
 docker-compose run deploy cloud-post-deploy
 ```
-3. Add "127.0.0.1 magento2.docker" to hosts file
+3. Add `127.0.0.1 magento2.docker` to hosts file
 
 Magento should be available at https://magento2.docker/
