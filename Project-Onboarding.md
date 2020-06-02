@@ -1,15 +1,14 @@
 # Local Development
 
-Note: this version has Linux/OS X specifics. Please contribute to help provide correct guidelines for other OS.
-
 ## Initial Setup
 
 ### Prerequisites
 
-1. Docker
 1. PHP
 1. Composer
 1. GitHub token
+1. Docker
+1. mutagen.io
 
 ### Setup
 
@@ -35,6 +34,7 @@ Magento should be available at https://magento2.docker/
 
 #### Steps summary
 
+For Linux/OS X:
 ```
 # Clone project
 mkdir sf-app && cd sf-app
@@ -61,3 +61,5 @@ docker-compose run deploy cloud-post-deploy
 # Add DevBox Magento domain to hosts
 sudo -- sh -c "echo '127.0.0.1 magento2.docker' >> /etc/hosts"
 ```
+
+Please contribute to help provide steps summary for other OS.
