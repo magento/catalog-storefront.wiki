@@ -32,7 +32,7 @@ Magento should be available at https://magento2.docker/
 
 #### Steps summary
 
-For Linux/OS X:
+For Mac OS:
 ```
 # Clone project
 mkdir sf-app && cd sf-app
@@ -51,6 +51,31 @@ docker-compose up -d
 ./mutagen.sh
  
 # wait a little bit for files to sync, or next steps can fail
+
+# Deploy Magento application to DevBox 
+docker-compose run deploy cloud-deploy
+docker-compose run deploy cloud-post-deploy
+
+# Add DevBox Magento domain to hosts
+sudo -- sh -c "echo '127.0.0.1 magento2.docker' >> /etc/hosts"
+```
+
+Updated steps for Mac OS (not tested):
+```
+# Clone project
+mkdir sf-app && cd sf-app
+git clone -b <branch> git@github.com:magento-architects/storefront-cloud-project.git .
+
+# Set GitHub token env var
+echo 'export GITHUB_TOKEN=<your_token>' >> ~/.bash_profile
+source ~/.bash_profile
+
+# Start DevBox
+docker-compose up -d
+./mutagen.sh
+
+# Fetch dependencies (this will clone all repos)
+docker-compose run -e GITHUB_TOKEN deploy composer install
 
 # Deploy Magento application to DevBox 
 docker-compose run deploy cloud-deploy
