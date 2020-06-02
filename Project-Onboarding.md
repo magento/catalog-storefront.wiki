@@ -25,6 +25,7 @@ Add environment variable `GITHUB_TOKEN` to access necessary repositories: `expor
 * Skip step 1 about "application template". This repo is a ready project.
 * `auth.json` is not needed for ECP project, skip this step.
 * `composer install` clones all specified Magento repos (see [.magento.env.yaml](https://github.com/magento-architects/storefront-cloud-project/blob/production/.magento.env.yaml) or [composer.json](https://github.com/magento-architects/storefront-cloud-project/blob/production/composer.json)), this may take a while.
+   * If you don't have all required environment dependencies, you can try to run Composer with `--ignore-platform-reqs`. This step is needed mostly do download and link the repositories.
 
 3. Add `127.0.0.1 magento2.docker` to hosts file
 
@@ -70,14 +71,19 @@ git clone -b <branch> git@github.com:magento-architects/storefront-cloud-project
 echo 'export GITHUB_TOKEN=<your_token>' >> ~/.bash_profile
 source ~/.bash_profile
 
+# Clone repositories and dependencies
+composer install
+
 # Start DevBox
 docker-compose up -d
 ./mutagen.sh
 
-# Fetch dependencies (this will clone all repos)
-docker-compose run -e GITHUB_TOKEN deploy composer install
+# wait a little bit for files to sync, or next steps can fail
 
-# Deploy Magento application to DevBox 
+# Update dependencies on real environment
+docker-compose run deploy composer install --no-scripts
+
+# Deploy Magento application to DevBox
 docker-compose run deploy cloud-deploy
 docker-compose run deploy cloud-post-deploy
 
