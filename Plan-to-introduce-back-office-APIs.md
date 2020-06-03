@@ -78,3 +78,9 @@ Add parameter to dev/tests/api-functional/config/install-config-mysql.php.dist (
 ```
 
 Copy dev/tests/integration and dev/tests/api-functional from storefront (ce and ee repos) into dev/tests/integration and dev/tests/api-functional accordingly.
+
+## For development need to run these consumers (no need to run in tests)
+* bin/magento queue:consumers:start storefront.catalog.data.consume
+* bin/magento queue:consumers:start storefront.catalog.product.update
+* bin/magento queue:consumers:start catalog.export.consumer
+* bin/magento queue:consumers:start storefront.catalog.category.update
