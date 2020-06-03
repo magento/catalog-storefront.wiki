@@ -92,3 +92,63 @@ sudo -- sh -c "echo '127.0.0.1 magento2.docker' >> /etc/hosts"
 ```
 
 Please contribute to help provide steps summary for other OS.
+
+## Project branches
+
+* https://github.com/magento/catalog-storefront ecp-513
+* https://github.com/magento/catalog-storefront-ee develop
+* https://github.com/magento/saas-export ECP-513
+* https://github.com/magento-architects/magento2ce 2.3.4-develop-storefront
+* https://github.com/magento-architects/magento2ee 2.3.4-develop-storefront
+* https://github.com/magento-architects/magento-services-connector master
+* https://github.com/magento-architects/data-solutions-services-id master
+
+These branches are for https://github.com/magento/catalog-storefront/issues/15.
+
+## Setup for web API tests
+
+Add parameter in evn.php.
+```
+'catalog-store-front' => [
+    'connections' => [
+        'default' => [
+            'protocol' => 'http',
+            'hostname' => 'localhost',
+            'port' => '9200',
+            'username' => '',
+            'password' => '',
+            'timeout' => 3
+        ]
+    ],
+    'timeout' => 60,
+    'alias_name' => 'catalog_storefront',
+    'source_prefix' => 'catalog_storefront_v',
+    'source_current_version' => 1
+],
+'queue' => [
+    'amqp' => [
+        'host' => 'localhost',
+        'port' => '5672',
+        'user' => 'guest',
+        'password' => 'guest',
+        'virtualhost' => '/'
+    ],
+    'consumers_wait_for_messages' => 0,
+],
+```
+
+Add parameter to dev/tests/api-functional/config/install-config-mysql.php.dist (notice that dashes used here)
+
+```
+'consumers-wait-for-messages'  => '0',
+```
+
+Copy dev/tests/integration and dev/tests/api-functional from storefront (ce and ee repos) into dev/tests/integration and dev/tests/api-functional accordingly.
+
+## Consumers needed to be run for development
+* bin/magento queue:consumers:start storefront.catalog.data.consume
+* bin/magento queue:consumers:start storefront.catalog.product.update
+* bin/magento queue:consumers:start catalog.export.consumer
+* bin/magento queue:consumers:start storefront.catalog.category.update
+
+No need to run these consumers in tests
