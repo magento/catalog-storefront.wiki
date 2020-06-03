@@ -93,18 +93,6 @@ sudo -- sh -c "echo '127.0.0.1 magento2.docker' >> /etc/hosts"
 
 Please contribute to help provide steps summary for other OS.
 
-## Project branches
-
-* https://github.com/magento/catalog-storefront ecp-513
-* https://github.com/magento/catalog-storefront-ee develop
-* https://github.com/magento/saas-export ECP-513
-* https://github.com/magento-architects/magento2ce 2.3.4-develop-storefront
-* https://github.com/magento-architects/magento2ee 2.3.4-develop-storefront
-* https://github.com/magento-architects/magento-services-connector master
-* https://github.com/magento-architects/data-solutions-services-id master
-
-These branches are for https://github.com/magento/catalog-storefront/issues/15.
-
 ## Setup for web API tests
 
 Add parameter in evn.php.
