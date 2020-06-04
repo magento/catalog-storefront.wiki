@@ -58,7 +58,6 @@ docker-compose up -d
 ./mutagen.sh
 
 # wait a little bit for files to sync, or next steps can fail
-# TODO: parse mutagen list/monitor to check status
 set +x
 while [[ ! -z $(mutagen list | grep Status: | grep -v 'Watching for changes') ]]
 do
