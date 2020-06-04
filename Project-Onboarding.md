@@ -33,52 +33,40 @@ Magento should be available at https://magento2.docker/
 
 #### Steps summary
 
-For Mac OS:
+For Mac OS.
+Create an executable file `init_project.sh` with the following content:
 ```
+#!/usr/bin/env bash
+
+set -ex
+
 # Clone project
-mkdir sf-app && cd sf-app
-git clone -b <branch> git@github.com:magento-architects/storefront-cloud-project.git .
+mkdir "$1" && cd "$1"
+git clone -b "$3" git@github.com:magento-architects/storefront-cloud-project.git .
 
 # Set GitHub token env var
-echo 'export GITHUB_TOKEN=<your_token>' >> ~/.bash_profile
-source ~/.bash_profile
-
-# Build project
-composer install
-./vendor/bin/ece-docker build:compose --mode=developer --sync-engine=mutagen --with-cron
-
-# Start DevBox
-docker-compose up -d
-./mutagen.sh
- 
-# wait a little bit for files to sync, or next steps can fail
-
-# Deploy Magento application to DevBox 
-docker-compose run deploy cloud-deploy
-docker-compose run deploy cloud-post-deploy
-
-# Add DevBox Magento domain to hosts
-sudo -- sh -c "echo '127.0.0.1 magento2.docker' >> /etc/hosts"
-```
-
-Updated steps for Mac OS (not tested):
-```
-# Clone project
-mkdir sf-app && cd sf-app
-git clone -b <branch> git@github.com:magento-architects/storefront-cloud-project.git .
-
-# Set GitHub token env var
-echo 'export GITHUB_TOKEN=<your_token>' >> ~/.bash_profile
-source ~/.bash_profile
+set +x
+export GITHUB_TOKEN=$2
+echo "export GITHUB_TOKEN=$2" >> ~/.bash_profile
+set -x
 
 # Clone repositories and dependencies
-composer install
+composer install --ignore-platform-reqs
 
 # Start DevBox
 docker-compose up -d
 ./mutagen.sh
 
 # wait a little bit for files to sync, or next steps can fail
+# TODO: parse mutagen list/monitor to check status
+set +x
+while [[ ! -z $(mutagen list | grep Status: | grep -v 'Watching for changes') ]]
+do
+  echo "Waiting: files are syncing..."
+  sleep 1
+done
+echo "Files are synced. Proceed."
+set -x
 
 # Update dependencies on real environment
 docker-compose run deploy composer install --no-scripts
@@ -91,7 +79,15 @@ docker-compose run deploy cloud-post-deploy
 sudo -- sh -c "echo '127.0.0.1 magento2.docker' >> /etc/hosts"
 ```
 
-Please contribute to help provide steps summary for other OS.
+Review and adjust the script if needed and run as following:
+```
+./init_project.sh <project-dir> <github-token> <branch>
+```
+- `<project-dir>` - new dir where the project will be located. The script creates it.
+- `<github-token>` - your GitHub token
+- `<branch>` - feature branch of this repository
+
+Please contribute to help provide scripted steps for other OS.
 
 ## Setup for web API tests
 
