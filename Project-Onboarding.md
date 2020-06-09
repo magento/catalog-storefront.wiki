@@ -6,6 +6,7 @@ Please read this document to understand main concepts and choose the option that
 ## Using Magento Cloud Docker DevBox
 
 This is official Magento DevBox developed originally for Magento Cloud scenarios.
+Based on Docker Compose.
 
 Pros:
 - official Magento image, has will continue to have Magento support, including compatibility with any Magento changes
@@ -110,6 +111,8 @@ Please contribute to help provide scripted steps for other OS.
 
 ## DevBox from Andrii Lugoviy
 
+Based on Docker Compose.
+
 See https://github.com/vgoncharenko/magento-docker for the version adjusted for this project.
 Look at https://github.com/vgoncharenko/magento-docker#mutagen-installation-option as it already includes information necessary for this project.
 
@@ -155,3 +158,18 @@ Add parameter to dev/tests/api-functional/config/install-config-mysql.php.dist (
 ```
 
 Copy dev/tests/integration and dev/tests/api-functional from storefront (ce and ee repos) into dev/tests/integration and dev/tests/api-functional accordingly.
+
+
+## Troubleshooting
+
+### Docker services die unexpectedly
+
+Check how much RAM you dedicate to Docker and whether other Docker services are running.
+To be on safe side, it is recommended to dedicate 6 GB to docker when working with the project. This assumes no other services are running. If you run other Docker services, adjust accordingly.
+
+### Docker services don't start
+
+This may be caused by conflicts with other Docker services running on your machine.
+Check if you run any other services and whether they try to use same resources.
+One of the common resource conflict is port allocation.
+Use `docker-compose.yml` as a reference for which ports are used by Magento DevBox and make sure they don't conflict with other running services.
