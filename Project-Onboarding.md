@@ -37,6 +37,7 @@ git clone -b <branch> git@github.com:magento-architects/storefront-cloud-project
 ```
 Base branch is `production`.
 Add environment variable `GITHUB_TOKEN` to access necessary repositories: `export GITHUB_TOKEN=<your_token>`.
+Follow https://help.github.com/en/github/authenticating-to-github/creating-a-personal-access-token-for-the-command-line to generate your token.
 
 2. Follow https://devdocs.magento.com/cloud/docker/docker-mode-developer.html instructions to generate the project and start DevBox.
 
