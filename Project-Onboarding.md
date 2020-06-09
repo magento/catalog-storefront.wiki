@@ -1,8 +1,27 @@
 # Local Development
 
-## Initial Setup
+There are multiple options to setup local development environment.
+Please read this document to understand main concepts and choose the option that works best for you.
 
-### Prerequisites
+## Using Magento Cloud Docker DevBox
+
+This is official Magento DevBox developed originally for Magento Cloud scenarios.
+
+Pros:
+- official Magento image, has will continue to have Magento support, including compatibility with any Magento changes
+- close to production state of the application in Magento Cloud
+
+Cons:
+- more oriented for testing scenarios, though `developer` mode is in progress and will be improving
+
+As part of this project, it is currently recommended for:
+
+1. testing purposes
+2. DevBox track (should be announced soon)
+
+### Initial Setup
+
+#### Prerequisites
 
 1. PHP
 1. Composer
@@ -10,7 +29,7 @@
 1. Docker
 1. mutagen.io
 
-### Setup
+#### Setup
 
 1. Clone https://github.com/magento-architects/storefront-cloud-project.git and switch to corresponding feature branch branch.
 ```
@@ -31,7 +50,7 @@ Add environment variable `GITHUB_TOKEN` to access necessary repositories: `expor
 
 Magento should be available at https://magento2.docker/
 
-#### Steps summary
+##### Steps summary
 
 For Mac OS.
 Create an executable file `init_project.sh` with the following content:
@@ -87,6 +106,44 @@ Review and adjust the script if needed and run as following:
 - `<branch>` - feature branch of this repository
 
 Please contribute to help provide scripted steps for other OS.
+
+## DevBox from Andrii Lugoviy
+
+See https://github.com/vgoncharenko/magento-docker for the version adjusted for this project.
+Look at https://github.com/vgoncharenko/magento-docker#mutagen-installation-option as it already includes information necessary for this project.
+
+Pros:
+- repositories linking is adjusted for development scenarios: files are linked and so can be directly committed to corresponding repos)
+
+Cons:
+- file structure does not correspond to production state
+- dependencies of packages are not taken into account
+
+As part of this project, it is currently recommended for:
+1. development based on Magento 2.4 (issue #17 and related tickets)
+
+## Custom Setup
+
+If you like your DevBox the most, feel free to use it (with some limitations, see bellow).
+In this case, the project still needs to be composed.
+And, again, there are multiple options for this.
+
+### `app-based` Code Structure
+
+You can use a script for linking files from multiple repos into Magento working folder.
+Find script here https://github.com/magento/partners-magento2ee/blob/2.4-develop/dev/tools/build-ee.php
+Though it is part of EE, it can link arbitrary repositories.
+See https://github.com/vgoncharenko/magento-docker/blob/master/clone_repos for an example usage for this project.
+
+### Composer-based Structure
+
+Use Composer repository `type`=`path` to compose your `composer.json` to link repositories.
+See an example in https://github.com/magento/storefront-cloud-project/blob/ECP-513/composer.json.
+Limitation of this method is files not included in any package, won't be linked in an easy setup.
+
+### Limitations
+
+This approach should not be used for tickets on the DevBox track, as in this track we will require you to use Magento Cloud DevBox.
 
 ## Setup for web API tests
 
