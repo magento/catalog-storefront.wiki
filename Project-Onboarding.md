@@ -113,8 +113,8 @@ Please contribute to help provide scripted steps for other OS.
 
 Based on Docker Compose.
 
-See https://github.com/vgoncharenko/magento-docker for the version adjusted for this project.
-Look at https://github.com/vgoncharenko/magento-docker#mutagen-installation-option as it already includes information necessary for this project.
+See https://github.com/duhon/magento-docker/tree/storefront for the version adjusted for this project.
+Look at https://github.com/duhon/magento-docker/tree/storefront#how-to-install as it already includes information necessary for this project.
 
 Pros:
 - repositories linking is adjusted for development scenarios: files are linked and so can be directly committed to corresponding repos)
@@ -137,7 +137,7 @@ And, again, there are multiple options for this.
 You can use a script for linking files from multiple repos into Magento working folder.
 Find script here https://github.com/magento/partners-magento2ee/blob/2.4-develop/dev/tools/build-ee.php
 Though it is part of EE, it can link arbitrary repositories.
-See https://github.com/vgoncharenko/magento-docker/blob/master/clone_repos for an example usage for this project.
+See https://github.com/duhon/magento-docker/blob/storefront/clone_repos for an example usage for this project.
 
 ### Composer-based Structure
 
