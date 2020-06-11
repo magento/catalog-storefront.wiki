@@ -149,7 +149,7 @@ Limitation of this method is files not included in any package, won't be linked 
 
 This approach should not be used for tickets on the DevBox track, as in this track we will require you to use Magento Cloud DevBox.
 
-## Setup for web API tests
+## Setup for web API/integration tests
 
 Add parameter to dev/tests/api-functional/config/install-config-mysql.php.dist (notice that dashes used here)
 
@@ -158,6 +158,14 @@ Add parameter to dev/tests/api-functional/config/install-config-mysql.php.dist (
 ```
 
 Copy dev/tests/integration and dev/tests/api-functional from storefront (ce and ee repos) into dev/tests/integration and dev/tests/api-functional accordingly.
+
+Or you can update env.php to set this setting to "0":
+```
+    'queue' => [
+        'consumers_wait_for_messages' => 0,
+         ....
+    ]
+```
 
 
 ## Troubleshooting
