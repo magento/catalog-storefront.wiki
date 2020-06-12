@@ -38,3 +38,27 @@ Integration schema has to fulfill the following acceptance criteria:
 As a result, we come out to a new application - the message broker which will listen to events emitted by the back-office. Each time the message broker receives a new message it performs back lookup for the updated entity data through the API. The data received from a back-office will be correspondingly transformed into the format
 supported by the catalog storefront import API. The message broker synchronously calls the storefront import APIs. (If import will require queue for the processing of the messages this queue will be added as a private implementation of storefront catalog service).
 
+The various systems can be connected to the storefront catalog through the dedicated message broker. As a result, the dedicated message broker can consume API specific per each back-office. Because the message broker does not expose APIs such component can be easily disabled, replaced, or upgraded. Message broker should be capable of deduplicating events received from the back-office. This is mandatory optimization for the MVP.
+
+Technically we do not have strict topics, so different systems may provide the same information (Example AEM sometimes wants to override some of the attributes of the products) or aggregate catalog data across the various providers (Example customer has deployed single store as a set of independent Magento instances). So, a merchant
+can connect as many systems as the merchant's business requires.
+
+The exceptional case: Integration with Magento.
+
+At the moment Magento does not expose web API that could fulfill requirements of Catalog storefront application.
+In the scope of the project, we have to implement a new module that will expose the web API which returns catalog data required by the storefront scenarios per store view.
+
+The next data should be exposed in Magento:
+* Product system attributes.
+* Product prices.
+* EAV attributes.
+* Product images and videos.
+* Product Options (customizable, downloadable, gift card options).
+* Product variants (configurable variants, bundle variants).
+* Product to categories assignments.
+* Category system attributes.
+* Product attributes metadata.
+
+[Optional] By introducing extractor API for Magento we have enough control to deduplicate messages even before they were emitted. And do not emit messages if Magento did not really change the data. (Example1: the product has been saved but no properties were changed, such an event should be ignored; Example 2: Magento should not issue a new event if the product changed inventory records only.). This option is available for the Magento data exporter only. See implementation example https://github.com/magento/saas-export/
+
+In the general case, the messages filtration should happen at the import step. 
