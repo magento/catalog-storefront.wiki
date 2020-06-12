@@ -9,15 +9,15 @@ The benefits of this storefront application will be:
 * Highly optimized GraphQL service that can be scaled independently.
 
 # ** Scope for Phase 1 **
-
-Existing Catalog GraphQL Coverage 
+* Existing Catalog GraphQL Coverage 
 * Search w/ Layered Navigation
+* Separate Catalog Storage 
+* Separate Catalog & Search Elastic Indexes
 * Categories & Product Queries
 * Bulk API support 
 * Patch support for Bulk API
 * gRPC compatibility for Storefront APIs
-
-
+* Node.js implementation of GraphQL Schema
 
 
 ## **Catalog Storefront Service**
