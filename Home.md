@@ -20,7 +20,7 @@ projection of the connected management systems like PIM, ERP, etc.
 * The data is partitioned per store view. The store view is selected as optimal data
 * distinguisher.
 
-### # **Catalog storefront service will provide read and import APIs.**
+###  **Catalog storefront service will provide read and import APIs.**
 
 * Read API's will be exposed to the shopper through the BFF layer such as GraphQL.
 * Import API will not be exposed to the public. The purpose of the import API is to populate the catalog database with the data received from the various sources.
