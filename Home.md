@@ -8,7 +8,7 @@ The benefits of this storefront application will be:
 * Independent and more frequent updates that deliver business value.
 * Highly optimized GraphQL service that can be scaled independently.
 
-**## Scope for Phase 1 **
+## ** Scope for Phase 1 **
 
 * Existing Catalog GraphQL Coverage 
 * Search w/ Layered Navigation
