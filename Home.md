@@ -38,3 +38,4 @@ Integration schema has to fulfill the following acceptance criteria:
 As a result, we come out to a new application - the message broker which will listen to events emitted by the back-office. Each time the message broker receives a new message it performs back lookup for the updated entity data through the API. The data received from a back-office will be correspondingly transformed into the format
 supported by the catalog storefront import API. The message broker synchronously calls the storefront import APIs. (If import will require queue for the processing of the messages this queue will be added as a private implementation of storefront catalog service).
 
+![](file:///Users/niskapoo/Desktop/StorefrontAPIs.jpg)
