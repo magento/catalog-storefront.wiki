@@ -62,3 +62,21 @@ The next data should be exposed in Magento:
 [Optional] By introducing extractor API for Magento we have enough control to deduplicate messages even before they were emitted. And do not emit messages if Magento did not really change the data. (Example1: the product has been saved but no properties were changed, such an event should be ignored; Example 2: Magento should not issue a new event if the product changed inventory records only.). This option is available for the Magento data exporter only. See implementation example https://github.com/magento/saas-export/
 
 In the general case, the messages filtration should happen at the import step. 
+
+## **Catalog Import API**
+
+Catalog service import is web API to populate catalog service data.
+Catalog service does not perform any significant data transformation on saving, so the structure of stored entities will be quite similar to the exposed import API.
+The import filters and ignores duplicate messages or messages which do not change already saved data.
+Import API should be tolerant of partial information. In an ideal situation, the import will receive updated properties only and an entity identifier. 
+
+As a consequence:
+* All save operation should be performed as PATCH updates.
+* All fields of the import message are optional except entity id.
+
+Catalog service has the following import APIs:
+
+* Import Products including prices, stock status, options, and images.
+* Import Categories.
+* Import Product Variants.
+* Import Product Metadata.
