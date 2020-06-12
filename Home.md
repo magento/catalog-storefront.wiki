@@ -17,8 +17,7 @@ projection of the connected management systems like PIM, ERP, etc.
 
 * Due to its origin, the data in catalog service is eventually consistent. 
 * The structure of the stored data is optimized to service storefront reads scenarios. Data denormalized.
-* The data is partitioned per store view. The store view is selected as optimal data
-* distinguisher.
+* The data is partitioned per store view. The store view is selected as an optimal data distinguisher.
 
 ###  **Catalog storefront service will provide read and import APIs.**
 
