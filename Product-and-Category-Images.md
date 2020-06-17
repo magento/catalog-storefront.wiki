@@ -67,6 +67,7 @@ Similar to the product edit scenario
 # Dependencies
 
 1. To allow only original image URLs stored at the Store-Front side, new format of transformed images should be supported with transformation parameters are passed as parameters to the original URL. Current transformed URL: `https://magento.store.com/media/catalog/product/cache/1/2/3/<hash>.jpg` (where `<hash>` is generated based on transformation parameters and those become invisible). Desired transformed URL: `https://store.cdn.com/media/catalog/product/1/2/3/product-image.jpg?w=100&h=100` (transformation parameters are clearly visible).
+   1. On first iteration we can just serve original image URLs by Store-Front. This would fully cover use cases where Base Media URL is a URL of CDN that supports image transformation, and client is responsible for transformed image URLs generation.
 
 # Breaking Changes
 
