@@ -8,5 +8,6 @@ Please, put information about your planned vacations, bank holidays, illness or 
 |---|---|---|---|---|
 |Ledian Hymetllari|Meet Magento UK|June 17th|June 17th|1 Day|
 |Jekabs Aizpurvs|Latvian National Summer Solstice celebration|June 22nd|June 26th|5 Days|
+|Alexey Baranov|Days off|June 22nd|June 24th|3 Days|
 |Adobe Employees|USA Global Day Off|June 19th|June 19th|1 Day|
 |Adobe Employees|Shutdown|June 29th|July 3rd|5 Days|
