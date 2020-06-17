@@ -2,19 +2,24 @@
 
 # Asset Management - High-Level Vision
 
-An images is one of asset types, so here term "asset" is used to mean "image".
-Same is true for videos.
+## Terminology
 
-Asset Management is responsibility of [DAM](https://en.wikipedia.org/wiki/Digital_asset_management).
-Magento is a client of DAM system(s) in this case.
-
-Image manipulation is responsibility of either DAM or CDN.
-This includes resizing, rotation, watermarking and so on.
-
-Magento back office (Magento Admin) provides existing functionality of uploading images for projects that don't need asset management on the level of DAM systems.
-
-Responsibility of Magento store-front is to serve URLs of original assets.
-Magento store-front should not be aware of asset management functionality.
+* **Asset** - anything that exists in a binary format and comes with the right to use.
+   * **Image**, **video** are types of assets
+* [DAM (Digital Asset Management)](https://en.wikipedia.org/wiki/Digital_asset_management) - a system responsible for asset management (store, create, update, delete, organize)
+* [CDN (Content delivery network)](https://en.wikipedia.org/wiki/Content_delivery_network) - a system responsible for content delivery. In scope of this document, for delivery of images and video.
+   * CDN may be part of DAM (if DAM provides public URLs for assets), or DAM can be integrated with CDN
+* **Image transformation** - resizing, rotation, watermarking and other automated transformations on an original image.
+   * Image transformation is responsibility of either DAM or CDN. This includes resizing, rotation, watermarking and so on.
+   * Client should be able to fetch transformed images by its original URL with additional parameters
+   * Transformation parameters may differ based on the CDN/DAM providing the transformation service
+* **Magento back office (Magento Admin)** - in scope of this document, a system for products and categories management.
+   * Links assets to products and categories
+   * Provides basic functionality for images and video transformation. Long-term, should be offloaded to specialized systems (DAM, CDN)
+* **Catalog Store-Front Application** - application providing product and category information suitable for store-front client scenarios.
+   * Serves URLs of original assets.
+   * Should not be aware of asset management functionality (no knowledge about underlying integration with external DAM systems).
+   * Might have Base CDN URL. This is similar to current Base Media URL and serves the same purpose, but might exist in case both sources of assets should be supported (Magento and CDN).
 
 # Scenarios
 
@@ -42,12 +47,23 @@ Similar to the product edit scenario
 1. Client (GraphQL server) requests product details (including images) from the SF application.
 2. SF application returns full image URL of the original image
 
-## Synchronization from Backoffice to Store-Front
+# Synchronization from Backoffice to Store-Front
 
-Concepts:
+## Concepts:
 
 1. Store-Fronts stores only original image URLs
-2. Image URLs support image manipulation by parameters (e.g., `https://some.domain.com/media/catalog/product/1/2/3.jpg?w=100&h=100`)
+2. Image URLs support image transformation by parameters (e.g., `https://some.domain.com/media/catalog/product/1/2/3.jpg?w=100&h=100`)
   2.1. Image transformation is performed by CDN. The URLs passed from the Backoffice to Store-Front are CDN-based.
   2.2. Image transformation can be done by web server on the Magento side (e.g., Store-Front), but this looks less efficient than using a CDN. Benefits of this approach are not clear. Such scenario is assumed useful for development scenarios only.
 3. Image types (`small`, `thumbnail`, etc) are included in the information stored on Store-Front side.
+
+
+## Questions:
+
+1. Do we sync full image URL to SF or provide Base CDN URL as configuration for the store?
+   1.1. Full URLs as part of product data: full reindex will be required in case CDN URL changes.
+   1.2. Base CDN URL as a store configuration + relative asset path as part of product data: added complexity of the SF App due to additional knowledge about CDN/Media Base URLs (especially in case multiple should be supported).
+
+# Dependencies
+
+1. To allow only original image URLs stored at the Store-Front side, new format of transformed images should be supported with transformation parameters are passed as parameters to the original URL. Current transformed URL: `https://magento.store.com/media/catalog/product/cache/1/2/3/<hash>.jpg` (where `<hash>` is generated based on transformation parameters and those become invisible). Desired transformed URL: `https://store.cdn.com/media/catalog/product/1/2/3/product-image.jpg?w=100&h=100` (transformation parameters are clearly visible).
