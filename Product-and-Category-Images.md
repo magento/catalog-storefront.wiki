@@ -53,16 +53,16 @@ Similar to the product edit scenario
 
 1. Store-Fronts stores only original image URLs
 2. Image URLs support image transformation by parameters (e.g., `https://some.domain.com/media/catalog/product/1/2/3.jpg?w=100&h=100`)
-  2.1. Image transformation is performed by CDN. The URLs passed from the Backoffice to Store-Front are CDN-based.
-  2.2. Image transformation can be done by web server on the Magento side (e.g., Store-Front), but this looks less efficient than using a CDN. Benefits of this approach are not clear. Such scenario is assumed useful for development scenarios only.
+   1. Image transformation is performed by CDN. The URLs passed from the Backoffice to Store-Front are CDN-based.
+   2. Image transformation can be done by web server on the Magento side (e.g., Store-Front), but this looks less efficient than using a CDN. Benefits of this approach are not clear. Such scenario is assumed useful for development scenarios only.
 3. Image types (`small`, `thumbnail`, etc) are included in the information stored on Store-Front side.
 
 
 ## Questions:
 
 1. Do we sync full image URL to SF or provide Base CDN URL as configuration for the store?
-   1.1. Full URLs as part of product data: full reindex will be required in case CDN URL changes.
-   1.2. Base CDN URL as a store configuration + relative asset path as part of product data: added complexity of the SF App due to additional knowledge about CDN/Media Base URLs (especially in case multiple should be supported).
+   1. Full URLs as part of product data: full reindex will be required in case CDN URL changes.
+   2. Base CDN URL as a store configuration + relative asset path as part of product data: added complexity of the SF App due to additional knowledge about CDN/Media Base URLs (especially in case multiple should be supported).
 
 # Dependencies
 
