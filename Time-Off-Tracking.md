@@ -7,7 +7,7 @@ Please, put information about your planned vacations, bank holidays, illness or 
 |Full Name|Time Off Type|Start Date|End Date|Duration|
 |---|---|---|---|---|
 |Ledian Hymetllari|Meet Magento UK|June 17th|June 17th|1 Day|
-|Ledian Hymetllari|Holidays |August 3th| 14th| 10 Days|
+|Ledian Hymetllari|Holidays |August 3th|August 14th|10 Days|
 |Jekabs Aizpurvs|Latvian National Summer Solstice celebration|June 22nd|June 26th|5 Days|
 |Alexey Baranov|Days off|June 22nd|June 24th|3 Days|
 |Adobe Employees|USA Global Day Off|June 19th|June 19th|1 Day|
