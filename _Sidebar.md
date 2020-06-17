@@ -1,0 +1,5 @@
+* [Home](https://github.com/magento/catalog-storefront/wiki)
+* [Onboarding](https://github.com/magento/catalog-storefront/wiki/Project-Onboarding)
+* [Design Documents](https://github.com/magento/catalog-storefront/wiki/Design-Documents)
+   * [Plan to introduce back office APIs](https://github.com/magento/catalog-storefront/wiki/Plan-to-introduce-back-office-APIs)
+   * [Product and Category Images](https://github.com/magento/catalog-storefront/wiki/Product-and-Category-Images)
