@@ -12,3 +12,4 @@ Please, put information about your planned vacations, bank holidays, illness or 
 |Adobe Employees|USA Global Day Off|June 19th|June 19th|1 Day|
 |Adobe Employees|Shutdown|June 29th|July 3rd|5 Days|
 |Ledian Hymetllari|Holidays |August 3th|August 14th|10 Days|
+|Vitalii Zabaznov|Day off|June 18th|June 18th|1 Day|
