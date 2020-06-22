@@ -1,1 +1,0 @@
-1. [Catalog meda tech vision](https://github.com/magento/architecture/pull/386) (draft)
