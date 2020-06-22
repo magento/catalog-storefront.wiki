@@ -8,3 +8,5 @@
 * Design Documents:
    * [Plan to introduce back office APIs](https://github.com/magento/catalog-storefront/wiki/Plan-to-introduce-back-office-APIs)
    * [Catalog meda tech vision](https://github.com/magento/architecture/pull/386) (draft)
+* Contacts
+   * [Slack](https://magentocommeng.slack.com/archives/G0157R0PF3J)
