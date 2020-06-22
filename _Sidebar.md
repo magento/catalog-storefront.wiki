@@ -1,9 +1,10 @@
 * [Home](https://github.com/magento/catalog-storefront/wiki)
 * [Onboarding](https://github.com/magento/catalog-storefront/wiki/Project-Onboarding)
-* Local Development
+* Local Development:
    * [Magento Cloud DevBox](https://github.com/magento/catalog-storefront/wiki/Magento-Cloud-DevBox-for-Local-Development)
    * [DevBox from Andrii Lugoviy](https://github.com/magento/catalog-storefront/wiki/Andrii-Lugovyi-DevBox-for-Local-Development)
    * [Custom DevBox](https://github.com/magento/catalog-storefront/wiki/Custom-DevBox-for-Local-Development)
 * [Time Off Tracking List](https://github.com/magento/catalog-storefront/wiki/Time-Off-Tracking)
-* [Design Documents](https://github.com/magento/catalog-storefront/wiki/Design-Documents)
+* Design Documents:
    * [Plan to introduce back office APIs](https://github.com/magento/catalog-storefront/wiki/Plan-to-introduce-back-office-APIs)
+   * [Catalog meda tech vision](https://github.com/magento/architecture/pull/386) (draft)
