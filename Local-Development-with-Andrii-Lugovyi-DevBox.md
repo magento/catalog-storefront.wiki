@@ -12,4 +12,4 @@ Cons:
 
 As part of this project, it is currently recommended for:
 
-1. development based on Magento 2.4 (issue #17 and related tickets)
+1. development based on Magento 2.4 (issue [#17](https://github.com/magento/catalog-storefront/issues/17) and related tickets)
