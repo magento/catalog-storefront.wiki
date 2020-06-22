@@ -2,7 +2,7 @@ If you like your DevBox the most, feel free to use it (with some limitations, se
 In this case, the project still needs to be composed.
 And, again, there are multiple options for this.
 
-### `app-based` Code Structure
+### `app`-based Code Structure
 
 You can use a script for linking files from multiple repos into Magento working folder.
 Find script here https://github.com/magento/partners-magento2ee/blob/2.4-develop/dev/tools/build-ee.php
