@@ -1,3 +1,15 @@
+# Code Sources
+
+Final product developed on the project consists of multiple repositories.
+New repositories may be added as needed.
+Different features may work with different set of repositories (not only branches).
+Due to this complexity, it's important to always make sure local development is started with correct set of branches.
+Possible ways to understand which branches to use:
+
+1. Ticket description. Each ticket should contain repositories and branches to work with. If this is not the case for the issue you get, please highlight this in the project Slack channel and/or on the stand up.
+2. [.magento.env.yaml](https://github.com/magento/storefront-cloud-project/blob/production/.magento.env.yaml) in the [storefront-cloud-project](https://github.com/magento/storefront-cloud-project). Find the branch that corresponds to your ticket (see the ticket or ask in the Slack channel).
+3. Slack channel. This would be the most up-to-date information, but it's easy to lose track of what was said in the channel, so use with caution.
+
 # Local Development
 
 There are multiple options to setup local development environment.
