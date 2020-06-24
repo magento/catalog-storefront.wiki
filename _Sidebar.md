@@ -6,6 +6,7 @@
    * [Custom DevBox](https://github.com/magento/catalog-storefront/wiki/Custom-DevBox-for-Local-Development)
 * [Time Off Tracking List](https://github.com/magento/catalog-storefront/wiki/Time-Off-Tracking)
 * Design Documents:
+   * [Catalog Storefront Service Overview](https://github.com/magento/catalog-storefront/wiki/Catalog-Storefront-Service)
    * [Plan to introduce back office APIs](https://github.com/magento/catalog-storefront/wiki/Plan-to-introduce-back-office-APIs)
    * [Catalog meda tech vision](https://github.com/magento/architecture/pull/386) (draft)
 * Contacts
