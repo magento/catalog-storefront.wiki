@@ -1,6 +1,3 @@
-# Catalog Storefront Service
-
-
 ## Overview
 
 Catalog service provides shoppers access to products and categories and their attributes.
