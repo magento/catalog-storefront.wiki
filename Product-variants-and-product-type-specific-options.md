@@ -149,6 +149,16 @@ public getLabel();
   * @return string
   */
 public getSortOrder();
+
+/**
+  * @return string
+  */
+public getPrice();
+
+/**
+  * @return string
+  */
+public getSample();
 ```
 
 Data for different product options may look like this. Interfaces are being added in this PR https://github.com/magento/catalog-storefront/pull/88.
