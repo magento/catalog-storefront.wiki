@@ -36,10 +36,23 @@ Technically we do not have strict topics, so different systems may provide the s
 
 In general case extractor API is represented as back-office web API which allows the message broker to fetch the data.
 
-### The exceptional case: Integration with Magento.
+#### Particular Magento Export API & Intregration
+
 
 At the moment Magento does not expose web API that could fulfill requirements of Catalog storefront application.
 In the scope of the project, we have to implement a new module that will expose the web API which returns catalog data required by the storefront scenarios per store view.
+
+The required data we have to collect from Magento could be logically separated into two logical groups.
+* original entities data.
+* data calculated by some business rules, example: catalog rules, prices, product assignments.
+
+Original product data are accessible for synchronization since an entity saved.
+Calculated data is eventually consistent, and could be synced after generated in Magento.
+The eventual consistent calculated data is represented in Magento through the indexation layer.
+So, we can say that the export API could be eventually consistent only,
+and we have to be sure that we did not fire notification about product change before data calculated.
+![](https://app.lucidchart.com/publicSegments/view/1d4324b1-dc34-4f8e-9e4a-8f5d17afa2cb/image.png)
+
 The next data should be exposed in Magento:
 
 * Product system attributes.
