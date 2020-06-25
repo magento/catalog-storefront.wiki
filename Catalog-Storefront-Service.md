@@ -15,9 +15,9 @@ Catalog storefront service has to provide read and import APIs.
 ## Integration 
 Integration schema has to fulfill the following acceptance criteria:
 
-The storefront catalog could be deployed separately and does not rely on a source of information it consumes.
-Source for the information could be disabled, replaced, or partially replaced. (Real-life example, AEM  allows to override just a few  attributes for each product, all other attributes should be pulled from Magento).
-Integration logic should not be a part of the back-office system because of lack of extensibility  -  we can not put enough logic into the external back-office system. Another reason, we may need to evolve this layer more rapidly to adjust per discovered cases. 
+* The storefront catalog could be deployed separately and does not rely on a source of information it consumes.
+* Source for the information could be disabled, replaced, or partially replaced. (Real-life example, AEM  allows to override just a few  attributes for each product, all other attributes should be pulled from Magento).
+* Integration logic should not be a part of the back-office system because of lack of extensibility  -  we can not put enough logic into the external back-office system. Another reason, we may need to evolve this layer more rapidly to adjust per discovered cases. 
 
 ### Message Broker
 As a result, we come out to a new application - the message broker which will listen to events emitted by the back-office. Each time the message broker receives a new message it performs back lookup for the updated entity data through the API. The data received from a back-office will be correspondingly transformed into the format supported by the catalog storefront import API. The message broker synchronously calls the storefront import APIs. (If import will require queue for the processing of the messages this queue will be added as a private implementation of storefront catalog service).
@@ -34,12 +34,16 @@ Technically we do not have strict topics, so different systems may provide the s
 
 ### Export  API 
 
-In general case extractor API is represented as back-office web API which allows the message broker to fetch the data.
+In general case Export API is represented as back-office web API which allows the message broker to fetch the data.
+Also, the Export extension should implement an event which will notify external observers that product data was changes and synchronization required.
 
-#### Particular Magento Export API & Integration
+In most cases, we have no control under the external export API except the API we should build for Magento.
+
+##### Particular Magento Export API & Integration
 
 At the moment Magento does not expose web API that could fulfill requirements of Catalog storefront application.
 In the scope of the project, we have to implement a new module that will expose the web API which returns catalog data required by the storefront scenarios per store view.
+It should be enough data to fulfill requirements of the GraphQL tier that we have now.
 
 The required data we have to collect from Magento could be logically separated into two logical groups.
 * original entities data.
@@ -52,32 +56,32 @@ So, we can say that the export API could be eventually consistent only,
 and we have to be sure that we did not fire notification about product change before data calculated.
 ![](https://app.lucidchart.com/publicSegments/view/1d4324b1-dc34-4f8e-9e4a-8f5d17afa2cb/image.png)
 
+#### Preventing chatty communication with Export extension
+
+Magento merchants are managing the catalog in multiple various ways.
+We cannot predict how exactly, but we know that frequent situations when catalog synchronization is built programmatically by using REST  API or CSV import.
+Synchronization on that level cannot distinguish changes, so even products that do not have changes will cause save operation. 
+Such a situation can cause triggering an abnormal number of false messages about product updates.
+
+This case could be resolved by adding additional filtration logic into Magento export extension. The extension will store information about previously synchronized information and triggers external notification about product changes only if the product really changed since the last sync.
+Such a solution will dramatically reduce the number of notifications produced by the export extension as the drawback of this solution is that data synchronization time will increase.
+
+![](https://app.lucidchart.com/publicSegments/view/09f137cb-de7f-48cd-be27-a707ff7af4b4/image.png)
+
+
+#### Data that should be exposed 
+
 The next data should be exposed in Magento:
 
 * Product system attributes.
 * Product prices.
 * EAV attributes.
 * Product images and videos.
-* Product options (customizable, downloadable, gift card options).
+* Product options (customizable, downloadable, bundle, gift card options).
 * Product variants (configurable variants, bundle variants).
 * Product to categories assignments.
 * Category system attributes.
 * Product attributes metadata.
-
-
-### Preventing chatty communication
-
-Magento merchants are managing the catalog in multiple various ways.
-We cannot predict how exactly, but we know that frequent situations when catalog synchronization is built programmatically by using REST  API or CSV import.
-Synchronization on that level cannot distinguish changes, so even products that do not have changes will cause save operation. 
-
-![](https://app.lucidchart.com/publicSegments/view/09f137cb-de7f-48cd-be27-a707ff7af4b4/image.png)
-
-[Optional] By introducing extractor API for Magento we have enough control to deduplicate messages even before they were emitted. And do not emit messages if Magento did not really change the data. (Example1: the product has been saved but no properties were changed, such an event should be ignored; Example 2: Magento should not issue a new event if the product changed inventory records only.). This option is available for the Magento data exporter only. See implementation example https://github.com/magento/saas-export/
-
-In the general case, the messages filtration should happen at the import step.
-
-Also see Utilizing SaaS Export component as universal Magento export API
 
 ### Catalog Import API
 Catalog service import is web API to populate catalog service data.
@@ -99,6 +103,5 @@ Catalog service has the following import APIs:
 
 ### Message structure
 The structure of each message may vary depends on feed type and business needs, the only two fields required along with all the messages: id and time of the latest modification. Preferably both of the fields should be originated from the back-office system.
-
 Storefront may not use external ID as a primary identifier but has to store the mapping between external and internal IDs.
 Because we are assuming that the storefront system may be integrated with various back offices we have to be ready that all these systems will have their own external IDs. As a result, we have to be ready to maintain various mappings.
