@@ -8,6 +8,7 @@
 * Design Documents:
    * [Catalog Storefront Service Overview](https://github.com/magento/catalog-storefront/wiki/Catalog-Storefront-Service)
    * [Plan to introduce back office APIs](https://github.com/magento/catalog-storefront/wiki/Plan-to-introduce-back-office-APIs)
+   * [Product variants and type specific options](https://github.com/magento/catalog-storefront/wiki/Product-variants-and-type-specific-options)
    * [Catalog meda tech vision](https://github.com/magento/architecture/pull/386) (draft)
 * Contacts
    * [Slack](https://magentocommeng.slack.com/archives/G0157R0PF3J)
