@@ -19,7 +19,7 @@ Gift card, variants are not applicable but has specific options.
 Downloadable, variants are not applicable but has specific options.
 
 ## Common interface for variants
-VariantInterface
+Variant
 ```
 /**
   * @return string
@@ -57,8 +57,7 @@ Note: is default add to options on the product
 
 Data for products that have variants may look like this.
 ```
-// option_value_ids is the reference to id of CustomOptionValueInterface
-[
+// option_value_ids is the reference to id of OptionValue
     // grouped variant
     {
         "parent_id": 1,
@@ -166,7 +165,7 @@ Data for different product options may look like this. Interfaces are being adde
 ```
 [
     {
-        // Grouped doesn't have product specific options, only variants
+        // Grouped doesn't have product options, only variants
     },
     {
         "id": "2",
@@ -179,11 +178,11 @@ Data for different product options may look like this. Interfaces are being adde
                 "sort_order": "1", // catalog_product_super_attribute.position
                 "values": [
                     {
-                        "id": "1", // catalog_product_entity_int.value - id of VariantInterface
+                        "id": "1", // catalog_product_entity_int.value - id of Variant
                         "label": "Red"
                     },
                     {
-                        "id": "2", // catalog_product_entity_int.value - id of VariantInterface
+                        "id": "2", // catalog_product_entity_int.value - id of Variant
                         "label": "Blue"
                     }
                 ]
@@ -201,13 +200,13 @@ Data for different product options may look like this. Interfaces are being adde
                 "sort_order": "1",
                 "values": [
                     {
-                        "id": "1", // id of VariantInterface
+                        "id": "1", // id of Variant
                         "label": "configurable-blue",
                         "sort_order": "1",
                         "is_default": false
                     },
                     {
-                        "id": "2", // id of VariantInterface
+                        "id": "2", // id of Variant
                         "label": "configurable-yellow",
                         "sort_order": "2",
                         "is_default": true
