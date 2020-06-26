@@ -6,17 +6,28 @@ Grouped has variants data
 * default qty
 * child ids
 
+![Grouped product options](https://github.com/magento/catalog-storefront/blob/wiki-images/images/grouped-product-options.png?raw=true)
+
 Configurable has variants data
 * super attribute (position, store_id, use_default, label)
 * child ids
+
+![Configurable product options](https://github.com/magento/catalog-storefront/blob/wiki-images/images/configurable-product-options.png?raw=true)
+
 
 Bundle has variants data
 * option (type, required, label, store_id)
 * option value (is default, default qty, user defined, product)
 
+![Bundle product options](https://github.com/magento/catalog-storefront/blob/wiki-images/images/bundle-product-options.png?raw=true)
+
 Gift card, variants are not applicable but has specific options.
 
+![Gift card product options](https://github.com/magento/catalog-storefront/blob/wiki-images/images/gift-card-product-options.png?raw=true)
+
 Downloadable, variants are not applicable but has specific options.
+
+![Downloadable product options](https://github.com/magento/catalog-storefront/blob/wiki-images/images/downloadable-product-options.png?raw=true)
 
 ## Common interface for variants
 Variant
