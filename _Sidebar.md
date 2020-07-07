@@ -1,5 +1,6 @@
 * [Home](https://github.com/magento/catalog-storefront/wiki)
 * [Onboarding](https://github.com/magento/catalog-storefront/wiki/Project-Onboarding)
+   * [Repositories](https://github.com/magento/catalog-storefront/wiki/Repositories)
 * Local Development:
    * [Magento Cloud DevBox](https://github.com/magento/catalog-storefront/wiki/Magento-Cloud-DevBox-for-Local-Development)
    * [DevBox from Andrii Lugoviy](https://github.com/magento/catalog-storefront/wiki/Andrii-Lugovyi-DevBox-for-Local-Development)
