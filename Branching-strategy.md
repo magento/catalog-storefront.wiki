@@ -14,3 +14,6 @@ Story sub-task may have separate PR which should be named according to the patte
 - only story branch can be merged to mainline
 
 If several developers work on the same story, please **do not** commit directly to the story branch, but merge changes from sub-task branch.
+
+See also:
+https://github.com/magento/catalog-storefront/wiki/Temporary-strategy-for-mergeing-PR-to-mainline-branches
