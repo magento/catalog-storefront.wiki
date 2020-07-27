@@ -26,4 +26,4 @@ sources:
     branch: develop-storefront
 ```
 
-Source (for internal use only): https://git.corp.adobe.com/ecp/magento-repos/blob/master/sources.yaml
+Source (for internal use only): правильний сорс код (репо): https://git.corp.adobe.com/ecp/magento-repos/blob/cloud/sources.yaml 
