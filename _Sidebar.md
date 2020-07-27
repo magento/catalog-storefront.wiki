@@ -1,6 +1,6 @@
 * [Home](https://github.com/magento/catalog-storefront/wiki)
 * [Onboarding](https://github.com/magento/catalog-storefront/wiki/Project-Onboarding)
-   * [Repositories](https://github.com/magento/catalog-storefront/wiki/Repositories)
+   * [Repositories](https://github.com/magento/storefront-cloud-project/blob/production/.magento.env.yaml)
    * [Branching strategy](https://github.com/magento/catalog-storefront/wiki/Branching-strategy)
 * Local Development:
    * [Magento Cloud DevBox](https://github.com/magento/catalog-storefront/wiki/Magento-Cloud-DevBox-for-Local-Development)
