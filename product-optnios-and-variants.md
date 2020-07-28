@@ -73,6 +73,7 @@ message ProductVariant {
 
 To explain data and operations, 
 Lets review pseudo SQL schema, which describes the picture above.
+This is not the instruction for implementation and mostly purposed to show data and structures we have in the domain.
 
 Tables `products`, `product_options`, `product_option_values`, `product_variant` represents visionary catalog domain entities. 
 ```sql
@@ -82,7 +83,7 @@ create table products (
     primary key (object_id)
 );
 ```
-
+`products` stores registry of products.
 ```sql
 create table product_options (
     option_id char(36) not null,
@@ -97,6 +98,8 @@ create table product_options (
 alter table product_options
     add foreign key fk_product_options_object_id (object_id) references products(object_id);
 ```
+`product_options`  - represents registry of characteristics that allows customization,
+                     for instance, for apparel items, it could be "Color" and "Size".  
 ```sql
 create table product_option_values (
     value_id char(36) not null,
@@ -110,14 +113,20 @@ create table product_option_values (
 alter table product_option_values
     add foreign key fk_product_options_product_id (option_id) references product_options(option_id);
 ```
+`product_option_values` - actual values that could be used to customize products, categorized by options.
+
 
 ```sql
-create table product_variant (
+create table product_variants (
     value_id char(36) not null,
     object_id char(36) not null,
     primary key (value_id, object_id)
 );
 
-alter table product_variant
-    add foreign key fk_product_variant_value_id (value_id) references product_option_values(value_id);
+alter table product_variants
+    add foreign key fk_product_variants_value_id (value_id) references product_option_values(value_id);
 ```
+
+`product_variants` - Correlation between option values and variants, by using this correlation, we can say which of option combination is real.
+
+
