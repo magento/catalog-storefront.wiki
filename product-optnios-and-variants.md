@@ -129,3 +129,27 @@ alter table product_variants
 
 `product_variants` - Correlation between option values and variants, by using this correlation, we can say which of option combination is real.
 
+The following script models data from the picture above.
+```sql
+insert into products (object_id, name) values ('70d50498-d08a-11ea-98bc-04d3b088d4c5', 'T-Shirt');
+insert into product_options (option_id, object_id, label, sort_order, is_required, render_type)
+values
+       ('a00eb6db-d08a-11ea-98bc-04d3b088d4c5', '70d50498-d08a-11ea-98bc-04d3b088d4c5', 'Color', 0, 1, 'select'),
+       ('bfe97b47-d08a-11ea-98bc-04d3b088d4c5', '70d50498-d08a-11ea-98bc-04d3b088d4c5', 'Size', 1, 1, 'select')
+;
+insert into product_option_values (value_id, option_id, label, sort_order, is_default)
+values
+       ('fe8ae04e-d08a-11ea-98bc-04d3b088d4c5', 'a00eb6db-d08a-11ea-98bc-04d3b088d4c5', 'Red', 0, 0),
+       ('21fb76fb-d08b-11ea-98bc-04d3b088d4c5', 'a00eb6db-d08a-11ea-98bc-04d3b088d4c5', 'Green', 0, 0),
+       ('3732cbe8-d08b-11ea-98bc-04d3b088d4c5', 'bfe97b47-d08a-11ea-98bc-04d3b088d4c5', 'L', 0, 0),
+       ('4759ae84-d08b-11ea-98bc-04d3b088d4c5', 'bfe97b47-d08a-11ea-98bc-04d3b088d4c5', 'M', 0, 0)
+;
+insert into product_variant (value_id, object_id)
+values
+       ('fe8ae04e-d08a-11ea-98bc-04d3b088d4c5', 'de5ff65a-d08b-11ea-98bc-04d3b088d4c5'),
+       ('3732cbe8-d08b-11ea-98bc-04d3b088d4c5', 'de5ff65a-d08b-11ea-98bc-04d3b088d4c5'),
+       ('fe8ae04e-d08a-11ea-98bc-04d3b088d4c5', '1bdcc033-d08c-11ea-98bc-04d3b088d4c5'),
+       ('4759ae84-d08b-11ea-98bc-04d3b088d4c5', '1bdcc033-d08c-11ea-98bc-04d3b088d4c5'),
+       ('21fb76fb-d08b-11ea-98bc-04d3b088d4c5', '310c866c-d08c-11ea-98bc-04d3b088d4c5'),
+       ('4759ae84-d08b-11ea-98bc-04d3b088d4c5', '310c866c-d08c-11ea-98bc-04d3b088d4c5');
+```
