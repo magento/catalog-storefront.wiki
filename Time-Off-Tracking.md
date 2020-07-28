@@ -13,3 +13,5 @@ Please, put information about your planned vacations, bank holidays, illness or 
 |Adobe Employees|Shutdown|June 29th|July 3rd|5 Days|
 |Ledian Hymetllari|Holidays |August 3th|August 14th|10 Days|
 |Vitalii Zabaznov|Day off|June 18th|June 18th|1 Day|
+|Ruslan Kostiv|Vacation|July 15th|July 17th|3 Days|
+|Ruslan Kostiv|Vacation|July 31st|July 31st|1 Day|

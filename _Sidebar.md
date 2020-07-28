@@ -1,5 +1,7 @@
 * [Home](https://github.com/magento/catalog-storefront/wiki)
 * [Onboarding](https://github.com/magento/catalog-storefront/wiki/Project-Onboarding)
+   * [Repositories](https://github.com/magento/storefront-cloud-project/blob/production/.magento.env.yaml)
+   * [Branching strategy](https://github.com/magento/catalog-storefront/wiki/Branching-strategy)
 * Local Development:
    * [Magento Cloud DevBox](https://github.com/magento/catalog-storefront/wiki/Magento-Cloud-DevBox-for-Local-Development)
    * [DevBox from Andrii Lugoviy](https://github.com/magento/catalog-storefront/wiki/Andrii-Lugovyi-DevBox-for-Local-Development)
@@ -10,5 +12,6 @@
    * [Plan to introduce back office APIs](https://github.com/magento/catalog-storefront/wiki/Plan-to-introduce-back-office-APIs)
    * [Product variants and type specific options](https://github.com/magento/catalog-storefront/wiki/Product-variants-and-type-specific-options)
    * [Catalog meda tech vision](https://github.com/magento/architecture/pull/386) (draft)
+   * [Configuration propagation](https://github.com/magento/architecture/pull/402) (draft)
 * Contacts
    * [Slack](https://magentocommeng.slack.com/archives/G0157R0PF3J)
