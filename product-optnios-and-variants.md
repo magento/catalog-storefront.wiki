@@ -129,4 +129,3 @@ alter table product_variants
 
 `product_variants` - Correlation between option values and variants, by using this correlation, we can say which of option combination is real.
 
-
