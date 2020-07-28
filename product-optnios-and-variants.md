@@ -74,6 +74,7 @@ message ProductVariant {
 To explain data and operations, 
 Lets review pseudo SQL schema, which describes the picture above.
 This is not the instruction for implementation and mostly purposed to show data and structures we have in the domain.
+Also, it should show the complexity of operations that we have to design on the final.
 
 Tables `products`, `product_options`, `product_option_values`, `product_variant` represents visionary catalog domain entities. 
 ```sql
@@ -130,26 +131,108 @@ alter table product_variants
 `product_variants` - Correlation between option values and variants, by using this correlation, we can say which of option combination is real.
 
 The following script models data from the picture above.
+Starting here I will use fancy values for primary keys instead of UUID to make further scripts more readable.
+I assume that the human eye cannot efficiently analyze tens UUID signatures.
 ```sql
-insert into products (object_id, name) values ('70d50498-d08a-11ea-98bc-04d3b088d4c5', 'T-Shirt');
+
+insert into products (object_id, name) values ('t-shirt', 'T-Shirt');
 insert into product_options (option_id, object_id, label, sort_order, is_required, render_type)
 values
-       ('a00eb6db-d08a-11ea-98bc-04d3b088d4c5', '70d50498-d08a-11ea-98bc-04d3b088d4c5', 'Color', 0, 1, 'select'),
-       ('bfe97b47-d08a-11ea-98bc-04d3b088d4c5', '70d50498-d08a-11ea-98bc-04d3b088d4c5', 'Size', 1, 1, 'select')
+       ('color', 't-shirt', 'Color', 0, 1, 'select'),
+       ('size', 't-shirt', 'Size', 1, 1, 'select')
 ;
 insert into product_option_values (value_id, option_id, label, sort_order, is_default)
 values
-       ('fe8ae04e-d08a-11ea-98bc-04d3b088d4c5', 'a00eb6db-d08a-11ea-98bc-04d3b088d4c5', 'Red', 0, 0),
-       ('21fb76fb-d08b-11ea-98bc-04d3b088d4c5', 'a00eb6db-d08a-11ea-98bc-04d3b088d4c5', 'Green', 0, 0),
-       ('3732cbe8-d08b-11ea-98bc-04d3b088d4c5', 'bfe97b47-d08a-11ea-98bc-04d3b088d4c5', 'L', 0, 0),
-       ('4759ae84-d08b-11ea-98bc-04d3b088d4c5', 'bfe97b47-d08a-11ea-98bc-04d3b088d4c5', 'M', 0, 0)
+       ('red', 'color', 'Red', 0, 0),
+       ('green', 'color', 'Green', 0, 0),
+       ('l', 'size', 'L', 0, 0),
+       ('m', 'size', 'M', 0, 0)
 ;
-insert into product_variant (value_id, object_id)
+insert into product_variants (value_id, object_id)
 values
-       ('fe8ae04e-d08a-11ea-98bc-04d3b088d4c5', 'de5ff65a-d08b-11ea-98bc-04d3b088d4c5'),
-       ('3732cbe8-d08b-11ea-98bc-04d3b088d4c5', 'de5ff65a-d08b-11ea-98bc-04d3b088d4c5'),
-       ('fe8ae04e-d08a-11ea-98bc-04d3b088d4c5', '1bdcc033-d08c-11ea-98bc-04d3b088d4c5'),
-       ('4759ae84-d08b-11ea-98bc-04d3b088d4c5', '1bdcc033-d08c-11ea-98bc-04d3b088d4c5'),
-       ('21fb76fb-d08b-11ea-98bc-04d3b088d4c5', '310c866c-d08c-11ea-98bc-04d3b088d4c5'),
-       ('4759ae84-d08b-11ea-98bc-04d3b088d4c5', '310c866c-d08c-11ea-98bc-04d3b088d4c5');
+       ('l', 'l-red'), ('red', 'l-red'),
+       ('m', 'm-red'), ('red', 'm-red'),
+       ('m', 'm-green'), ('green', 'm-green');
+
+
+```
+
+So far, all looks pretty nice with such an approach product may return information for all available options with the single request.
+```sql
+mysql> select p.name, po.label as option_label, pov.label as option_value_label
+    -> from products p
+    -> inner join product_options po on p.object_id = po.object_id
+    -> inner join product_option_values pov on po.option_id = pov.option_id
+    -> where p.object_id = 't-shirt';
++---------+--------------+--------------------+
+| name    | option_label | option_value_label |
++---------+--------------+--------------------+
+| T-Shirt | Color        | Green              |
+| T-Shirt | Size         | L                  |
+| T-Shirt | Size         | M                  |
+| T-Shirt | Color        | Red                |
++---------+--------------+--------------------+
+4 rows in set (0.00 sec)
+```
+
+Let's assume that we have chosen one option value from the list.
+Starting this point we can look into variants to analyze remaining options.
+From the proposed example, we have chosen "Size": "M".
+
+```sql
+mysql> select pv.object_id
+    -> from product_variants pv
+    -> where pv.value_id in ('m');
++-----------+
+| object_id |
++-----------+
+| m-green   |
+| m-red     |
++-----------+
+2 rows in set (0.00 sec)
+
+```
+
+As you may see, our selection has matched two variants,
+but could we be sure that this variant matched completely to a shopper selection?
+And if No which options remain for the shopper?
+
+```sql
+mysql> select
+    ->     pv.object_id,
+    ->     pv.value_id,
+    ->     count(pv.object_id) over (partition by pv.object_id) as values_in_variant
+    -> from product_variants pv
+    -> where pv.object_id in (
+    ->     select pv.object_id
+    ->     from product_variants pv
+    ->     where pv.value_id in ('m')
+    -> );
++-----------+----------+-------------------+
+| object_id | value_id | values_in_variant |
++-----------+----------+-------------------+
+| m-green   | green    |                 2 |
+| m-green   | m        |                 2 |
+| m-red     | m        |                 2 |
+| m-red     | red      |                 2 |
++-----------+----------+-------------------+
+4 rows in set (0.00 sec)
+```
+As you may see, each variant consist of two option values, so one more should be selected,
+and the only two options values remain un-selected except the size we already choose.
+By using this information we can limit the number of options and values to be shown to the shopper after selection.
+```sql
+mysql> select p.name, po.label as option_label, pov.label as option_value_label
+    -> from products p
+    -> inner join product_options po on p.object_id = po.object_id
+    -> inner join product_option_values pov on po.option_id = pov.option_id
+    -> where p.object_id = 't-shirt' and pov.value_id in ('red', 'green');
++---------+--------------+--------------------+
+| name    | option_label | option_value_label |
++---------+--------------+--------------------+
+| T-Shirt | Color        | Green              |
+| T-Shirt | Color        | Red                |
++---------+--------------+--------------------+
+2 rows in set (0.00 sec)
+
 ```
