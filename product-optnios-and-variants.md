@@ -1,5 +1,5 @@
 
-### Domain overview
+### Domain Overview
 
 Magento allows customizing a product before adding the product to the cart.
 Customization happens through the customizable options defined by the merchant.
@@ -7,7 +7,7 @@ Options can represent customization, other products, digital goods so on.
 
 All Magento product types represented through the options.
 
-#### Definition
+### Definition
 
 * **ProductOption** - represents a product characteristic which allows editing before adding to cart.
 ProductOption has to have a label, information on how option values should be displayed,
@@ -36,6 +36,10 @@ Both of approaches could be used together.
 
 Example: configurable product with customizable option.
 
+### Options and Variants Data Objects
+Even though variants can be associated with prices and inventories,
+options/variants do not responsible for managing these external data.
+As a result, we can design options/variants schema minimalistic.
 ```proto
 syntax = "proto3";
 
@@ -63,4 +67,64 @@ message ProductVariant {
     repeated string optionValueId = 1;
     string id = 2;
 }
+```
+
+### Explaining data and operations through the pseudo SQL
+
+To explain data and operations, 
+I prepared pseudo SQL schema, which describes the picture above.
+
+```sql
+create table products (
+    object_id char(36) not null,
+    name varchar(128) not null,
+    primary key (object_id)
+);
+
+create table product_options (
+    option_id char(36) not null,
+    object_id char(36) not null,
+    label varchar(64),
+    sort_order smallint,
+    is_required tinyint not null default 0,
+    render_type enum('checkbox', 'radiobutton', 'select', 'multiselect'),
+    primary key (option_id)
+);
+
+alter table product_options
+    add foreign key fk_product_options_object_id (object_id) references products(object_id);
+
+create table product_option_values (
+    value_id char(36) not null,
+    option_id char(36) not null,
+    label varchar(64) not null,
+    sort_order smallint,
+    is_default tinyint,
+    primary key (value_id)
+);
+
+alter table product_option_values
+    add foreign key fk_product_options_product_id (option_id) references product_options(option_id);
+
+create table product_variant (
+    value_id char(36) not null,
+    object_id char(36) not null,
+    primary key (value_id, object_id)
+);
+
+alter table product_variant
+    add foreign key fk_product_variant_value_id (value_id) references product_option_values(value_id);
+
+create table product_price (
+    object_id char(36) not null,
+    value decimal(12,4) not null,
+    primary key (object_id)
+);
+
+create table product_inventory (
+    object_id char(36) not null,
+    value decimal(12,4) not null,
+    primary key (object_id)
+);
+
 ```
