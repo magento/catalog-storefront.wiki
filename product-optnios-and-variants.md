@@ -36,6 +36,16 @@ Both of approaches could be used together.
 
 Example: configurable product with customizable option.
 
+### Competitors analysis
+
+During my research, I analyzed documentation on how options are covered by the competitors.
+commercetools and Shopify attack this domain with product variants that represent all the possible options. Despite the domain simplification by reducing the number of entities both systems constrained with the size of a product which makes it impossible to compose complex business cases that we frequently may face in the Magento ecosystem.
+
+[Commercetools: Modeling Products](https://docs.commercetools.com/product-modeling-products)
+[Shopify: Variants](https://help.shopify.com/en/manual/products/variants)
+
+Bigcommerce has a more complex option representation then Shopify or Commercetools (which is not weird due to a large number of Magento ex-employes employed by Bigcommerce nowadays).
+
 ### Options and Variants Data Objects
 Even though variants can be associated with prices and inventories,
 options/variants do not responsible for managing these external data.
