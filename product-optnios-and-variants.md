@@ -72,8 +72,9 @@ message ProductVariant {
 ### Explaining data and operations through the pseudo SQL
 
 To explain data and operations, 
-I prepared pseudo SQL schema, which describes the picture above.
+Lets review pseudo SQL schema, which describes the picture above.
 
+Tables `products`, `product_options`, `product_option_values`, `product_variant` represents visionary catalog domain entities. 
 ```sql
 create table products (
     object_id char(36) not null,
@@ -109,22 +110,11 @@ alter table product_option_values
 create table product_variant (
     value_id char(36) not null,
     object_id char(36) not null,
+    values_in_variant tinyint not null,
     primary key (value_id, object_id)
 );
 
 alter table product_variant
     add foreign key fk_product_variant_value_id (value_id) references product_option_values(value_id);
-
-create table product_price (
-    object_id char(36) not null,
-    value decimal(12,4) not null,
-    primary key (object_id)
-);
-
-create table product_inventory (
-    object_id char(36) not null,
-    value decimal(12,4) not null,
-    primary key (object_id)
-);
 
 ```
