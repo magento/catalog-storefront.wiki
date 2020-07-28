@@ -236,3 +236,6 @@ mysql> select p.name, po.label as option_label, pov.label as option_value_label
 2 rows in set (0.00 sec)
 
 ```
+
+
+*Note: To implement more advanced logic the variants could be uneven inside the single product, for instance, you would like track only t-shirts XL: size separately for some reason (a different price or stock).*
