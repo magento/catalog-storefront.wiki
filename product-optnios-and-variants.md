@@ -81,7 +81,9 @@ create table products (
     name varchar(128) not null,
     primary key (object_id)
 );
+```
 
+```sql
 create table product_options (
     option_id char(36) not null,
     object_id char(36) not null,
@@ -94,7 +96,8 @@ create table product_options (
 
 alter table product_options
     add foreign key fk_product_options_object_id (object_id) references products(object_id);
-
+```
+```sql
 create table product_option_values (
     value_id char(36) not null,
     option_id char(36) not null,
@@ -106,15 +109,15 @@ create table product_option_values (
 
 alter table product_option_values
     add foreign key fk_product_options_product_id (option_id) references product_options(option_id);
+```
 
+```sql
 create table product_variant (
     value_id char(36) not null,
     object_id char(36) not null,
-    values_in_variant tinyint not null,
     primary key (value_id, object_id)
 );
 
 alter table product_variant
     add foreign key fk_product_variant_value_id (value_id) references product_option_values(value_id);
-
 ```
