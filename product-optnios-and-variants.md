@@ -71,9 +71,10 @@ The variants matrix is never meant to be returned to the storefront as is. The v
 ### Variants, Prices & Inventory
 Variants could link the options intersection with a product, a price, or an inventory record but any of these relations is not mandatory.
 So, a variant can request data from the different domains if such data assigned.
-Such a decision brings us unseen before the level of the flexibility, since there is no difference between product price and variant price, and as the consequence variant price, could be included in B2B pricing. We do not have such behaviors either Magento 1 or 2 and as a result, the whole layer of product types such as bundle and downloadable do not support B2B prices or special prices for options.
-At the same time, [Shopify supports advanced price management for variants](https://help.shopify.com/en/manual/sell-online/wholesale/channel/price-lists-customers#choose-a-price-list-type).
+Such a decision brings us unseen before the level of the flexibility, since there is no difference between product price and variant price, and as the consequence variant price, could be included in B2B pricing.
 
+We do not have such behaviors either Magento 1 or 2 and as a result, the whole layer of product types such as bundle and downloadable do not support B2B prices or special prices for options.
+Great gap especially taking into account that [Shopify supports advanced price management for variants](https://help.shopify.com/en/manual/sell-online/wholesale/channel/price-lists-customers#choose-a-price-list-type).
 
 ### Enhanced option values
 
@@ -115,7 +116,11 @@ message ProductOption {
 message ProductVariant {
     repeated string optionValueId = 1;
     string id = 2;
+    string productIdentifierInPricing = 500; #*
+    string productIdentifierInInventory = 600; #*
 }
+#* to avoid unnecessary network calls the variant has to know does it have a link on another domain,  type, and proper name of a field representing this link TBD.
+#** link on a product that exists in the same domain could be done through the shared ID, which as for me makes sense since I can see a possible scenario when variation that initially had only a price will be "promoted" to a product. For example due to integration reasons, to pass additional attributes data along with variant to Google Merchant Center. 
 ```
 
 ![](https://app.lucidchart.com/publicSegments/view/eed59f85-7d04-46ac-9d7e-eaa77073017e/image.png)
@@ -243,6 +248,14 @@ which means that we have to match at least two values to match the whole variant
 but we used only one,
 which means that we can request the remaining options,
 that correspond to our current selection.
+
+```sql
+select distinct value_id
+from product_variant_matrix pvm
+where pvm.object_id in ('m-green', 'm-red') and value_id not in ('m');
+```
+
+The remaining option values could be found in values assigned to the matched variants minus values that we selected at the previous step.
 
 ```sql
 mysql> select p.name, po.label as option_label, pov.label as option_value_label
