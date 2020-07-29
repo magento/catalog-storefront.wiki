@@ -1,5 +1,5 @@
 
-### Domain Overview
+## Domain Overview
 
 Magento allows customizing a product before adding the product to the cart.
 Customization happens through the customizable options defined by the merchant.
@@ -7,7 +7,7 @@ Options can represent customization, other products, digital goods so on.
 
 All Magento product types represented through the options.
 
-### Definition
+## Definitions
 
 * **ProductOption** - represents a product characteristic which allows editing before adding to cart.
 ProductOption has to have a label, information on how option values should be displayed,
@@ -19,37 +19,21 @@ Depends on the business scenario, a particular product variant could be linked w
 with a price, or an inventory record, or no be linked to any.
 Even with no entities associated with the variant, it still has great value for a catalog because the presence of the variant says that such composition of options and their values described by the variant makes sense so that it can be purchased.
 
-![](https://app.lucidchart.com/publicSegments/view/eed59f85-7d04-46ac-9d7e-eaa77073017e/image.png)
+## Modeling Options and Variants Data Objects
 
-The application distinguishes two approaches to manage options:
+The great advantage of Magento 2 - modularity was not a real thing for the product options during Magento the lifetime.
+Since times of Magento 1.x option prices coupled into options, inventory records ignored even options with assigned SKUs.
+The only thing that had to play it together "Bundle" product was designed too complex to treat it as universal solution it had to become.
 
-**Approach 1, "One to many"**: Multiple options selections lead a shopper to a selection of the single variation.
+That's why, with the storefront project, we have an opportunity to resolve it.
 
-Example: configurable products
-![](https://app.lucidchart.com/publicSegments/view/26cd0b67-13c1-44e4-8b61-cada36c67010/image.png)
+By definition, options are pretty straightforward entities that can be enriched by knowledge about the prices or stock.
 
-**Approach 2, "One to one"**: The selection of multiple options leads to multiple product variants.
 
-Examples: bundle product, customizable product, downloadable products.
-![](https://app.lucidchart.com/publicSegments/view/fea3f950-6f2f-4e46-90e4-f8ee4b6877f7/image.png)
-Both of approaches could be used together.
-
-Example: configurable product with customizable option.
-
-### Competitors analysis
-
-During my research, I analyzed documentation on how options are covered by the competitors.
-commercetools and Shopify attack this domain with product variants that represent all the possible options. Despite the domain simplification by reducing the number of entities both systems constrained with the size of a product which makes it impossible to compose complex business cases that we frequently may face in the Magento ecosystem.
-
-[Commercetools: Modeling Products](https://docs.commercetools.com/product-modeling-products)
-[Shopify: Variants](https://help.shopify.com/en/manual/products/variants)
-
-Bigcommerce has a more complex option representation then Shopify or Commercetools (which is not weird due to a large number of Magento ex-employes employed by Bigcommerce nowadays).
-
-### Options and Variants Data Objects
 Even though variants can be associated with prices and inventories,
 options/variants do not responsible for managing these external data.
 As a result, we can design options/variants schema minimalistic.
+
 ```proto
 syntax = "proto3";
 
@@ -78,6 +62,37 @@ message ProductVariant {
     string id = 2;
 }
 ```
+
+![](https://app.lucidchart.com/publicSegments/view/eed59f85-7d04-46ac-9d7e-eaa77073017e/image.png)
+
+The application distinguishes two approaches to manage options:
+
+**Approach 1, "One to many"**: Multiple options selections lead a shopper to a selection of the single variation.
+
+Example: configurable products
+![](https://app.lucidchart.com/publicSegments/view/26cd0b67-13c1-44e4-8b61-cada36c67010/image.png)
+
+**Approach 2, "One to one"**: The selection of multiple options leads to multiple product variants.
+
+Examples: bundle product, customizable product, downloadable products.
+![](https://app.lucidchart.com/publicSegments/view/fea3f950-6f2f-4e46-90e4-f8ee4b6877f7/image.png)
+Both of approaches could be used together.
+
+Example: configurable product with customizable option.
+
+## Competitors analysis
+During my research, I analyzed documentation on how options are covered by the competitors.
+commercetools and Shopify attack this domain with product variants that represent all the possible options. Despite the domain simplification by reducing the number of entities both systems constrained with the size of a product which makes it impossible to compose complex business cases that we frequently may face in the Magento ecosystem.
+
+[Commercetools: Modeling Products](https://docs.commercetools.com/product-modeling-products)
+
+[Shopify: Variants](https://help.shopify.com/en/manual/products/variants)
+
+Bigcommerce has a more complex option representation then Shopify or Commercetools (which is not weird due to a large number of Magento ex-employes employed by Bigcommerce nowadays).
+in some way, I would compare their options features with Magento 2 x functionalities. Bigcommerce segregates options from variants and allows to associate intersection of options with a new product, and as a result, I believe, struggles from the same disease as Magento does - redundancy in the variant data.
+
+[Bigcommerce: Product Options](https://support.bigcommerce.com/s/article/Options-SKUs-Rules)
+
 
 ### Explaining data and operations through the pseudo SQL
 
