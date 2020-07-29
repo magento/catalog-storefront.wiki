@@ -19,6 +19,20 @@ Depends on the business scenario, a particular product variant could be linked w
 with a price, or an inventory record, or no be linked to any.
 Even with no entities associated with the variant, it still has great value for a catalog because the presence of the variant says that such composition of options and their values described by the variant makes sense so that it can be purchased.
 
+## Competitors analysis
+During my research, I analyzed documentation on how options are covered by the competitors.
+commercetools and Shopify attack this domain with product variants that represent all the possible options.
+Despite the domain simplification by reducing the number of entities both systems constrained with the size of a product which makes it impossible to compose complex business cases that we frequently may face in the Magento ecosystem.
+
+[Commercetools: Modeling Products](https://docs.commercetools.com/product-modeling-products)
+
+[Shopify: Variants](https://help.shopify.com/en/manual/products/variants)
+
+Bigcommerce has a more complex option representation then Shopify or Commercetools (which is not weird due to a large number of Magento ex-employes employed by Bigcommerce nowadays).
+in some way, I would compare their options features with Magento 2 x functionalities. Bigcommerce segregates options from variants and allows to associate intersection of options with a new product, and as a result, I believe, struggles from the same disease as Magento does - redundancy in the variant data.
+
+[Bigcommerce: Product Options](https://support.bigcommerce.com/s/article/Options-SKUs-Rules)
+
 ## Modeling Options and Variants Data Objects
 
 The great advantage of Magento 2 - modularity was not a real thing for the product options during Magento the lifetime.
@@ -26,6 +40,15 @@ Since times of Magento 1.x option prices coupled into options, inventory records
 The only thing that had to play it together "Bundle" product was designed too complex to treat it as universal solution it had to become.
 
 That's why, with the storefront project, we have an opportunity to resolve it.
+
+Taking into account the Magento experience (good, bad, ugly) and solutions proposed on the market.
+I could define the set of requirements that I would want to see in a new options implementation:
+
+Options are a predefined list of possible product customizations. This list belongs to the product exclusively; it is measurable, and limited only by the business requirements. So it always easy to return even a complete set of options for rendering PDP initially. 
+
+Variants are a unique intersection of one or may option values. The variant matrix does not belong to a product as property. The variant matrix is stored managed separately from products. The primary role of variants is to distinguish the possible intersections of options from impossible.
+The variants matrix is never meant to be returned to the storefront as is. The variants matrix will be used for filtering options allowed at the storefront after one or many options selected.
+
 
 By definition, options are pretty straightforward entities that can be enriched by knowledge about the prices or stock.
 
@@ -79,19 +102,6 @@ Examples: bundle product, customizable product, downloadable products.
 Both of approaches could be used together.
 
 Example: configurable product with customizable option.
-
-## Competitors analysis
-During my research, I analyzed documentation on how options are covered by the competitors.
-commercetools and Shopify attack this domain with product variants that represent all the possible options. Despite the domain simplification by reducing the number of entities both systems constrained with the size of a product which makes it impossible to compose complex business cases that we frequently may face in the Magento ecosystem.
-
-[Commercetools: Modeling Products](https://docs.commercetools.com/product-modeling-products)
-
-[Shopify: Variants](https://help.shopify.com/en/manual/products/variants)
-
-Bigcommerce has a more complex option representation then Shopify or Commercetools (which is not weird due to a large number of Magento ex-employes employed by Bigcommerce nowadays).
-in some way, I would compare their options features with Magento 2 x functionalities. Bigcommerce segregates options from variants and allows to associate intersection of options with a new product, and as a result, I believe, struggles from the same disease as Magento does - redundancy in the variant data.
-
-[Bigcommerce: Product Options](https://support.bigcommerce.com/s/article/Options-SKUs-Rules)
 
 
 ### Explaining data and operations through the pseudo SQL
@@ -261,6 +271,5 @@ mysql> select p.name, po.label as option_label, pov.label as option_value_label
 2 rows in set (0.00 sec)
 
 ```
-
 
 *Note: To implement more advanced logic the variants could be uneven inside the single product, for instance, you would like track only t-shirts XL: size separately for some reason (a different price or stock).*
