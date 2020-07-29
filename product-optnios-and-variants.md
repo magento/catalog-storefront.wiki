@@ -47,8 +47,9 @@ Despite the domain simplification by reducing the number of entities both system
 
 [Shopify: Variants](https://help.shopify.com/en/manual/products/variants)
 
-Bigcommerce has a more complex option representation then Shopify or Commercetools (which is not weird due to a large number of Magento ex-employes employed by Bigcommerce nowadays).
-in some way, I would compare their options features with Magento 2 x functionalities. Bigcommerce segregates options from variants and allows to associate intersection of options with a new product, and as a result, I believe, struggles from the same disease as Magento does - redundancy in the variant data.
+Bigcommerce has a more complex option representation then Shopify or Commercetools.
+in some way, I would compare their options features with Magento 2 x functionalities.
+Bigcommerce segregates options from variants and allows to associate intersection of options with a new product, and as a result, I believe, struggles from the same disease as Magento does - redundancy in the variant data.
 
 [Bigcommerce: Product Options](https://support.bigcommerce.com/s/article/Options-SKUs-Rules)
 
