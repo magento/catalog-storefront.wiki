@@ -12,6 +12,6 @@
    * [Plan to introduce back office APIs](https://github.com/magento/catalog-storefront/wiki/Plan-to-introduce-back-office-APIs)
    * [Product variants and type specific options](https://github.com/magento/catalog-storefront/wiki/Product-variants-and-type-specific-options)
    * [Catalog meda tech vision](https://github.com/magento/architecture/pull/386) (draft)
-   * [Configuration propagation](https://github.com/magento/architecture/pull/402) (draft)
+   * [Configuration propagation](https://github.com/magento/architecture/blob/master/design-documents/storefront/configuraiton-propagation.md)
 * Contacts
    * [Slack](https://magentocommeng.slack.com/archives/G0157R0PF3J)
