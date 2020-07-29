@@ -286,10 +286,19 @@ mysql> select p.name, po.label as option_label, pov.label as option_value_label
 *Note: To achieve more advanced behavior, the variants could be "uneven" inside the single product. For instance, you would like to track only t-shirts XL: size separately for some reason (a different price or stock). The example above focused on covering the main case scenario. Still, the approach, overall, is meant to support extending the logic of resolving option values onto a variant under the hood.*
 ![](https://app.lucidchart.com/publicSegments/view/de9972a8-f630-4400-aacb-d3d9858862cf/image.png)
 
-### From operations to APIs
+### Storefront API
 
-As were mentioned previously, options belong to a product,
-variants do not expose at the storefront but help to filter options after one or several variants were selected.
+#### Import API
+
+* Product import API should accept options as a part of the Product message.
+* Because product variant matrix not more belongs to Product message, we have to design import API, which will accept ProductVariant messages.
+
+
+#### Read API
+
+As were mentioned previously, options belong to a product, full options list can be retrieved from a product.
+
+Variants do not expose at the storefront but help to filter options after one or several variants were selected.
 
 Such behavior was recently [approved for configurable product](https://github.com/magento/architecture/pull/394).
 And since the most complex part of designing API was done the main thing we have to do in the scope of this 
