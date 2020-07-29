@@ -7,7 +7,7 @@ Options can represent customization, other products, digital goods so on.
 
 All Magento product types represented through the options.
 
-## Definitions
+### Definitions
 
 * **ProductOption** - represents a product characteristic which allows editing before adding to cart.
 ProductOption has to have a label, information on how option values should be displayed,
@@ -18,6 +18,25 @@ Option value could by display label, also one or may values could be pre-selecte
 Depends on the business scenario, a particular product variant could be linked with an existing product,
 with a price, or an inventory record, or no be linked to any.
 Even with no entities associated with the variant, it still has great value for a catalog because the presence of the variant says that such composition of options and their values described by the variant makes sense so that it can be purchased.
+
+
+### Actual usages
+
+The application distinguishes two approaches to manage options:
+
+**Approach 1, "One to many"**: Multiple options selections lead a shopper to a selection of the single variation.
+
+Example: configurable products
+![](https://app.lucidchart.com/publicSegments/view/26cd0b67-13c1-44e4-8b61-cada36c67010/image.png)
+
+**Approach 2, "One to one"**: The selection of multiple options leads to multiple product variants.
+
+Examples: bundle product, customizable product, downloadable products.
+![](https://app.lucidchart.com/publicSegments/view/fea3f950-6f2f-4e46-90e4-f8ee4b6877f7/image.png)
+Both of approaches could be used together.
+
+Example: configurable product with customizable option.
+
 
 ## Competitors analysis
 During my research, I analyzed documentation on how options are covered by the competitors.
@@ -44,17 +63,13 @@ That's why, with the storefront project, we have an opportunity to resolve it.
 Taking into account the Magento experience (good, bad, ugly) and solutions proposed on the market.
 I could define the set of requirements that I would want to see in a new options implementation:
 
-Options are a predefined list of possible product customizations. This list belongs to the product exclusively; it is measurable, and limited only by the business requirements. So it always easy to return even a complete set of options for rendering PDP initially. 
+* Options are a predefined list of possible product customizations. This list belongs to the product exclusively; it is measurable, and limited only by the business requirements. So it always easy to return even a complete set of options for rendering PDP initially. 
 
-Variants are a unique intersection of one or may option values. The variant matrix does not belong to a product as property. The variant matrix is stored managed separately from products. The primary role of variants is to distinguish the possible intersections of options from impossible.
+* Variants are a unique intersection of one or may option values. The variant matrix does not belong to a product as property. The variant matrix is stored managed separately from products. The primary role of variants is to distinguish the possible intersections of options from impossible.
 The variants matrix is never meant to be returned to the storefront as is. The variants matrix will be used for filtering options allowed at the storefront after one or many options selected.
 
+* Variants could link the options intersection with a product, a price, or an inventory record but this is not mandatory.
 
-By definition, options are pretty straightforward entities that can be enriched by knowledge about the prices or stock.
-
-
-Even though variants can be associated with prices and inventories,
-options/variants do not responsible for managing these external data.
 As a result, we can design options/variants schema minimalistic.
 
 ```proto
@@ -87,22 +102,6 @@ message ProductVariant {
 ```
 
 ![](https://app.lucidchart.com/publicSegments/view/eed59f85-7d04-46ac-9d7e-eaa77073017e/image.png)
-
-The application distinguishes two approaches to manage options:
-
-**Approach 1, "One to many"**: Multiple options selections lead a shopper to a selection of the single variation.
-
-Example: configurable products
-![](https://app.lucidchart.com/publicSegments/view/26cd0b67-13c1-44e4-8b61-cada36c67010/image.png)
-
-**Approach 2, "One to one"**: The selection of multiple options leads to multiple product variants.
-
-Examples: bundle product, customizable product, downloadable products.
-![](https://app.lucidchart.com/publicSegments/view/fea3f950-6f2f-4e46-90e4-f8ee4b6877f7/image.png)
-Both of approaches could be used together.
-
-Example: configurable product with customizable option.
-
 
 ### Explaining data and operations through the pseudo SQL
 
