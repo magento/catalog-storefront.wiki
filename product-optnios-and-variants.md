@@ -76,6 +76,8 @@ Such a decision brings us unseen before the level of the flexibility, since ther
 We do not have such behaviors either Magento 1 or 2 and as a result, the whole layer of product types such as bundle and downloadable do not support B2B prices or special prices for options.
 Great gap especially taking into account that [Shopify supports advanced price management for variants](https://help.shopify.com/en/manual/sell-online/wholesale/channel/price-lists-customers#choose-a-price-list-type).
 
+The link on a product that exists in the same domain could be done through the shared ID, which as for me makes sense since I can see a possible scenario when variation that initially had only a price will be "promoted" to a product. For example due to integration reasons, to pass additional attributes data along with variant to Google Merchant Center.
+
 ### Enhanced option values
 
 To reach a better user experience,
@@ -120,7 +122,6 @@ message ProductVariant {
     string productIdentifierInInventory = 600; #*
 }
 #* to avoid unnecessary network calls the variant has to know does it have a link on another domain,  type, and proper name of a field representing this link TBD.
-#** link on a product that exists in the same domain could be done through the shared ID, which as for me makes sense since I can see a possible scenario when variation that initially had only a price will be "promoted" to a product. For example due to integration reasons, to pass additional attributes data along with variant to Google Merchant Center. 
 ```
 
 ![](https://app.lucidchart.com/publicSegments/view/eed59f85-7d04-46ac-9d7e-eaa77073017e/image.png)
@@ -275,4 +276,27 @@ mysql> select p.name, po.label as option_label, pov.label as option_value_label
 *Note: To achieve more advanced behavior, the variants could be "uneven" inside the single product. For instance, you would like to track only t-shirts XL: size separately for some reason (a different price or stock). The example above focused on covering the main case scenario. Still, the approach, overall, is meant to support extending the logic of resolving option values onto a variant under the hood.*
 ![](https://app.lucidchart.com/publicSegments/view/de9972a8-f630-4400-aacb-d3d9858862cf/image.png)
 
+### From operations to APIs
 
+As were mentioned previously, options belong to a product,
+variants do not expose at the storefront but help to filter options after one or several variants were selected.
+
+Such behavior was recently [approved for configurable product](https://github.com/magento/architecture/pull/394).
+And since the most complex part of designing API was done the main thing we have to do in the scope of this 
+chapter - generalize the behavior to support not only configurable products.
+
+As an input our API has to accept option values which were selected by a shopper.
+With the response API has to return:
+* List of options and option values that remains avaialble.
+* List of images & videos that should be used on PDP.
+* List of price identifiers to request actual prices from the price service.
+* List of products that were exactly matched by the selected options.
+
+
+## Proposal cross refernces
+
+This proposal continues the idea of product options unification and aligned with previous design decisions that were made in this area.
+
+* [Single mutation for adding products to cart](https://github.com/magento/architecture/blob/master/design-documents/graph-ql/coverage/add-items-to-cart-single-mutation.md)
+* [Configurable options selection](https://github.com/magento/architecture/blob/master/design-documents/graph-ql/coverage/catalog/configurable-options-selection.md)
+* [Gift Registry](https://github.com/magento/architecture/blob/master/design-documents/graph-ql/coverage/gift-registry.md)
