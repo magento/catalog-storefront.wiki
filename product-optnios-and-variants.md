@@ -8,8 +8,6 @@ Options can represent customization, other products, digital goods so on.
 All Magento product types represented through the options.
 
 
-
-
 ### Definitions
 
 * **ProductOption** - represents a product characteristic which allows editing before adding to cart.
@@ -21,14 +19,6 @@ Option value could by display label, also one or may values could be pre-selecte
 Depends on the business scenario, a particular product variant could be linked with an existing product,
 with a price, or an inventory record, or no be linked to any.
 Even with no entities associated with the variant, it still has great value for a catalog because the presence of the variant says that such composition of options and their values described by the variant makes sense so that it can be purchased.
-
-
-### Goals
-
-* Remove hard dependency on prices from options to make possible use promotions and B2B prices for customizable options, bundle, and downloadable products.
-* eliminate variants redundancy
-    * Catalog should not have a variant per each option values combination, only if necessary.
-    * Catalog should not create a product per variant if this product never used.
    
 ### Actual usages
 
@@ -61,6 +51,16 @@ Bigcommerce has a more complex option representation then Shopify or Commercetoo
 in some way, I would compare their options features with Magento 2 x functionalities. Bigcommerce segregates options from variants and allows to associate intersection of options with a new product, and as a result, I believe, struggles from the same disease as Magento does - redundancy in the variant data.
 
 [Bigcommerce: Product Options](https://support.bigcommerce.com/s/article/Options-SKUs-Rules)
+
+## Goals
+
+* Eliminate hard dependency on prices from options to make possible use promotions and B2B prices for customizable options, bundle, and downloadable products.
+* Eliminate variants redundancy
+    * Catalog should not have a variant per each option values combination, only if necessary.
+    * Catalog should not create a product per variant if this product never used.
+* Hide the variant matrix from storefront client, use it only in the context of operations.
+* Align a similar option with a single data structure to manage them together.
+
 
 ## Modeling Options and Variants Data Objects
 
