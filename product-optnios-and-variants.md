@@ -7,6 +7,9 @@ Options can represent customization, other products, digital goods so on.
 
 All Magento product types represented through the options.
 
+
+
+
 ### Definitions
 
 * **ProductOption** - represents a product characteristic which allows editing before adding to cart.
@@ -20,6 +23,13 @@ with a price, or an inventory record, or no be linked to any.
 Even with no entities associated with the variant, it still has great value for a catalog because the presence of the variant says that such composition of options and their values described by the variant makes sense so that it can be purchased.
 
 
+### Goals
+
+* Remove hard dependency on prices from options to make possible use promotions and B2B prices for customizable options, bundle, and downloadable products.
+* eliminate variants redundancy
+    * Catalog should not have a variant per each option values combination, only if necessary.
+    * Catalog should not create a product per variant if this product never used.
+   
 ### Actual usages
 
 The application distinguishes two approaches to manage options:
@@ -292,8 +302,7 @@ With the response API has to return:
 * List of price identifiers to request actual prices from the price service.
 * List of products that were exactly matched by the selected options.
 
-
-## Proposal cross refernces
+## Proposal cross references
 
 This proposal continues the idea of product options unification and aligned with previous design decisions that were made in this area.
 
