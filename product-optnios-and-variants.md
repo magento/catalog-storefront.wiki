@@ -68,9 +68,23 @@ I could define the set of requirements that I would want to see in a new options
 * Variants are a unique intersection of one or may option values. The variant matrix does not belong to a product as property. The variant matrix is stored managed separately from products. The primary role of variants is to distinguish the possible intersections of options from impossible.
 The variants matrix is never meant to be returned to the storefront as is. The variants matrix will be used for filtering options allowed at the storefront after one or many options selected.
 
-* Variants could link the options intersection with a product, a price, or an inventory record but this is not mandatory.
+### Variants, Prices & Inventory
+Variants could link the options intersection with a product, a price, or an inventory record but any of these relations is not mandatory.
+So, a variant can request data from the different domains if such data assigned.
+Such a decision brings us unseen before the level of the flexibility, since there is no difference between product price and variant price, and as the consequence variant price, could be included in B2B pricing. We do not have such behaviors either Magento 1 or 2 and as a result, the whole layer of product types such as bundle and downloadable do not support B2B prices or special prices for options.
+At the same time, [Shopify supports advanced price management for variants](https://help.shopify.com/en/manual/sell-online/wholesale/channel/price-lists-customers#choose-a-price-list-type).
 
-As a result, we can design options/variants schema minimalistic.
+
+### Enhanced option values
+
+To reach a better user experience,
+the option could be extended with an image that represents it 
+or info URL that provides additional information about option value.
+
+[Magento: Swatches](https://docs.magento.com/user-guide/catalog/swatches.html)
+[Magento: Downloadable products, options with samples](https://docs.magento.com/user-guide/catalog/product-create-downloadable.html)
+
+Both types of resources could be specified as attributes of `ProductOptionValue`.
 
 ```proto
 syntax = "proto3";
@@ -84,6 +98,8 @@ message ProductOptionValue {
     string label = 2;
     string sortOrder = 3;
     string isDefault = 4;
+    string imageUrl = 5;
+    string infoUrl = 6;
 }
 
 message ProductOption {
@@ -244,4 +260,5 @@ mysql> select p.name, po.label as option_label, pov.label as option_value_label
 
 *Note: To achieve more advanced behavior, the variants could be "uneven" inside the single product. For instance, you would like to track only t-shirts XL: size separately for some reason (a different price or stock). The example above focused on covering the main case scenario. Still, the approach, overall, is meant to support extending the logic of resolving option values onto a variant under the hood.*
 ![](https://app.lucidchart.com/publicSegments/view/de9972a8-f630-4400-aacb-d3d9858862cf/image.png)
+
 
