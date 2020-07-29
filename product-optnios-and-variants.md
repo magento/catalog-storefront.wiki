@@ -207,16 +207,16 @@ values
 ;
 insert into product_option_values (value_id, option_id, label)
 values
-       ('red', 'color', 'Red'),
-       ('green', 'color', 'Green'),
-       ('l', 'size', 'L'),
-       ('m', 'size', 'M')
+       ('t-shirt/color/red', 'color', 'Red'),
+       ('t-shirt/color/green', 'color', 'Green'),
+       ('t-shirt/size/l', 'size', 'L'),
+       ('t-shirt/size/m', 'size', 'M')
 ;
 insert into product_variant_matrix (value_id, object_id, weight)
 values
-       ('l', 'l-red', 2), ('red', 'l-red', 2),
-       ('m', 'm-red', 2), ('red', 'm-red', 2),
-       ('m', 'm-green', 2), ('green', 'm-green', 2);
+       ('t-shirt/size/l', 'l-red', 2), ('t-shirt/color/red', 'l-red', 2),
+       ('t-shirt/size/m', 'm-red', 2), ('t-shirt/color/red', 'm-red', 2),
+       ('t-shirt/size/m', 'm-green', 2), ('t-shirt/color/green', 'm-green', 2);
 ```
 
 So far, all looks pretty nice with such an approach product may return information for all available options with the single request.
@@ -264,7 +264,7 @@ that correspond to our current selection.
 ```sql
 select distinct value_id
 from product_variant_matrix pvm
-where pvm.object_id in ('m-green', 'm-red') and value_id not in ('m');
+where pvm.object_id in ('m-green', 'm-red') and value_id not in ('t-shirt/size/m');
 ```
 
 The remaining option values could be found in values assigned to the matched variants minus values that we selected at the previous step.
@@ -274,7 +274,7 @@ mysql> select p.name, po.label as option_label, pov.label as option_value_label
     -> from products p
     -> inner join product_options po on p.object_id = po.object_id
     -> inner join product_option_values pov on po.option_id = pov.option_id
-    -> where p.object_id = 't-shirt' and pov.value_id in ('red', 'green');
+    -> where p.object_id = 't-shirt' and pov.value_id in ('t-shirt/color/red', 't-shirt/color/green');
 +---------+--------------+--------------------+
 | name    | option_label | option_value_label |
 +---------+--------------+--------------------+
@@ -293,7 +293,6 @@ mysql> select p.name, po.label as option_label, pov.label as option_value_label
 
 * Product import API should accept options as a part of the Product message.
 * Because product variant matrix not more belongs to Product message, we have to design import API, which will accept ProductVariant messages.
-
 
 #### Read API
 
