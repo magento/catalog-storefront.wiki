@@ -82,6 +82,7 @@ the option could be extended with an image that represents it
 or info URL that provides additional information about option value.
 
 [Magento: Swatches](https://docs.magento.com/user-guide/catalog/swatches.html)
+
 [Magento: Downloadable products, options with samples](https://docs.magento.com/user-guide/catalog/product-create-downloadable.html)
 
 Both types of resources could be specified as attributes of `ProductOptionValue`.
