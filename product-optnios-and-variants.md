@@ -105,12 +105,10 @@ message ProductVariant {
 
 ### Explaining data and operations through the pseudo SQL
 
-To explain data and operations, 
-Lets review pseudo SQL schema, which describes the picture above.
-This is not the instruction for implementation and mostly purposed to show data and structures we have in the domain.
-Also, it should show the complexity of operations that we have to design on the final.
+Lets review pseudo SQL schema, which implements the picture described above.
+This is not the instruction for implementation, tables intentionally do not have all the fields of data objects.
+The example proposed to show the relations and operations that we have in the domain.
 
-Tables `products`, `product_options`, `product_option_values`, `product_variant` represents visionary catalog domain entities. 
 ```sql
 create table products (
     object_id char(36) not null,
@@ -118,77 +116,73 @@ create table products (
     primary key (object_id)
 );
 ```
-`products` stores registry of products.
+Table `products` stores registry of products.
 ```sql
+
 create table product_options (
     option_id char(36) not null,
     object_id char(36) not null,
     label varchar(64),
-    sort_order smallint,
-    is_required tinyint not null default 0,
-    render_type enum('checkbox', 'radiobutton', 'select', 'multiselect'),
     primary key (option_id)
 );
 
 alter table product_options
     add foreign key fk_product_options_object_id (object_id) references products(object_id);
 ```
-`product_options`  - represents registry of characteristics that allows customization,
+Table `product_options`  - represents registry of characteristics that allows customization,
                      for instance, for apparel items, it could be "Color" and "Size".  
 ```sql
 create table product_option_values (
     value_id char(36) not null,
     option_id char(36) not null,
     label varchar(64) not null,
-    sort_order smallint,
-    is_default tinyint,
     primary key (value_id)
 );
 
 alter table product_option_values
     add foreign key fk_product_options_product_id (option_id) references product_options(option_id);
 ```
-`product_option_values` - actual values that could be used to customize products, categorized by options.
+Table `product_option_values` - actual values that could be used to customize products, categorized by options.
 
 
 ```sql
-create table product_variants (
+create table product_variant_matrix (
     value_id char(36) not null,
     object_id char(36) not null,
+    weight tinyint not null,
     primary key (value_id, object_id)
 );
 
-alter table product_variants
-    add foreign key fk_product_variants_value_id (value_id) references product_option_values(value_id);
+alter table product_variant_matrix
+    add foreign key fk_product_variant_matrix_value_id (value_id) references product_option_values(value_id);
 ```
 
-`product_variants` - Correlation between option values and variants, by using this correlation, we can say which of option combination is real.
+`product_variant_matrix` - Stores the correlation between option values and variants, by using this correlation, we can say which of option combination is real.
+Field `product_variant_matrix.weight` - says how many options should match to match the whole variant.
 
 The following script models data from the picture above.
 Starting here I will use fancy values for primary keys instead of UUID to make further scripts more readable.
 I assume that the human eye cannot efficiently analyze tens UUID signatures.
 ```sql
-
-insert into products (object_id, name) values ('t-shirt', 'T-Shirt');
-insert into product_options (option_id, object_id, label, sort_order, is_required, render_type)
+insert into products (object_id, name)
+values ('t-shirt', 'T-Shirt');
+insert into product_options (option_id, object_id, label)
 values
-       ('color', 't-shirt', 'Color', 0, 1, 'select'),
-       ('size', 't-shirt', 'Size', 1, 1, 'select')
+       ('color', 't-shirt', 'Color'),
+       ('size', 't-shirt', 'Size')
 ;
-insert into product_option_values (value_id, option_id, label, sort_order, is_default)
+insert into product_option_values (value_id, option_id, label)
 values
-       ('red', 'color', 'Red', 0, 0),
-       ('green', 'color', 'Green', 0, 0),
-       ('l', 'size', 'L', 0, 0),
-       ('m', 'size', 'M', 0, 0)
+       ('red', 'color', 'Red'),
+       ('green', 'color', 'Green'),
+       ('l', 'size', 'L'),
+       ('m', 'size', 'M')
 ;
-insert into product_variants (value_id, object_id)
+insert into product_variant_matrix (value_id, object_id, weight)
 values
-       ('l', 'l-red'), ('red', 'l-red'),
-       ('m', 'm-red'), ('red', 'm-red'),
-       ('m', 'm-green'), ('green', 'm-green');
-
-
+       ('l', 'l-red', 2), ('red', 'l-red', 2),
+       ('m', 'm-red', 2), ('red', 'm-red', 2),
+       ('m', 'm-green', 2), ('green', 'm-green', 2);
 ```
 
 So far, all looks pretty nice with such an approach product may return information for all available options with the single request.
@@ -206,7 +200,7 @@ mysql> select p.name, po.label as option_label, pov.label as option_value_label
 | T-Shirt | Size         | M                  |
 | T-Shirt | Color        | Red                |
 +---------+--------------+--------------------+
-4 rows in set (0.00 sec)
+4 rows in set (0.01 sec)
 ```
 
 Let's assume that we have chosen one option value from the list.
@@ -214,47 +208,25 @@ Starting this point we can look into variants to analyze remaining options.
 From the proposed example, we have chosen "Size": "M".
 
 ```sql
-mysql> select pv.object_id
-    -> from product_variants pv
-    -> where pv.value_id in ('m');
-+-----------+
-| object_id |
-+-----------+
-| m-green   |
-| m-red     |
-+-----------+
-2 rows in set (0.00 sec)
-
+mysql> select object_id, value_id, weight
+    -> from product_variant_matrix
+    -> where value_id in ('m');
++-----------+----------+--------+
+| object_id | value_id | weight |
++-----------+----------+--------+
+| m-green   | m        |      2 |
+| m-red     | m        |      2 |
++-----------+----------+--------+
+2 rows in set (0.01 sec)
 ```
 
-As you may see, our selection has matched two variants,
-but could we be sure that this variant matched completely to a shopper selection?
-And if No which options remain for the shopper?
+As you may see, our selection has matched two variants.
+Both variants have weight two,
+which means that we have to match at least two values to match the whole variant,
+but we used only one,
+which means that we can request the remaining options,
+that correspond to our current selection.
 
-```sql
-mysql> select
-    ->     pv.object_id,
-    ->     pv.value_id,
-    ->     count(pv.object_id) over (partition by pv.object_id) as values_in_variant
-    -> from product_variants pv
-    -> where pv.object_id in (
-    ->     select pv.object_id
-    ->     from product_variants pv
-    ->     where pv.value_id in ('m')
-    -> );
-+-----------+----------+-------------------+
-| object_id | value_id | values_in_variant |
-+-----------+----------+-------------------+
-| m-green   | green    |                 2 |
-| m-green   | m        |                 2 |
-| m-red     | m        |                 2 |
-| m-red     | red      |                 2 |
-+-----------+----------+-------------------+
-4 rows in set (0.00 sec)
-```
-As you may see, each variant consist of two option values, so one more should be selected,
-and the only two options values remain un-selected except the size we already choose.
-By using this information we can limit the number of options and values to be shown to the shopper after selection.
 ```sql
 mysql> select p.name, po.label as option_label, pov.label as option_value_label
     -> from products p
@@ -268,7 +240,6 @@ mysql> select p.name, po.label as option_label, pov.label as option_value_label
 | T-Shirt | Color        | Red                |
 +---------+--------------+--------------------+
 2 rows in set (0.00 sec)
-
 ```
 
 *Note: To achieve more advanced behavior, the variants could be "uneven" inside the single product. For instance, you would like to track only t-shirts XL: size separately for some reason (a different price or stock). The example above focused on covering the main case scenario. Still, the approach, overall, is meant to support extending the logic of resolving option values onto a variant under the hood.*
