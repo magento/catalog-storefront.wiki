@@ -15,3 +15,4 @@ Please, put information about your planned vacations, bank holidays, illness or 
 |Vitalii Zabaznov|Day off|June 18th|June 18th|1 Day|
 |Ruslan Kostiv|Vacation|July 15th|July 17th|3 Days|
 |Ruslan Kostiv|Vacation|July 31st|July 31st|1 Day|
+|Jekabs Aizpurvs|Time off|Aug 19|Aug 26|5 Days|
