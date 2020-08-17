@@ -16,3 +16,4 @@ Please, put information about your planned vacations, bank holidays, illness or 
 |Ruslan Kostiv|Vacation|July 15th|July 17th|3 Days|
 |Ruslan Kostiv|Vacation|July 31st|July 31st|1 Day|
 |Jekabs Aizpurvs|Time off|Aug 19|Aug 26|5 Days|
+|Derrik Nyomo|Vacation|September 28th|October 2nd|5 Days|
