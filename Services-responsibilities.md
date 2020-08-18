@@ -2,7 +2,7 @@ In the future, we plan to have a lot of repositories (potentially in different l
 
 However now, we have a lot of responsibilities inside one repository which simplify development workflow but causes a lot of mess with understanding responsibility segregation.
 
-**This document provides generic rules and explanation about a different part of the repository**
+**This document provides generic rules and explanation about different services within existing repositories**
 
 ***
 
