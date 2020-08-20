@@ -3,7 +3,7 @@
    * [Repositories](https://github.com/magento/storefront-cloud-project/blob/production/.magento.env.yaml)
    * [Services responsibilities](https://github.com/magento/catalog-storefront/wiki/Services-responsibilities)
    * [Branching strategy](https://github.com/magento/catalog-storefront/wiki/Branching-strategy)
-* Local Development:
+* [Local Development](https://github.com/magento/catalog-storefront/wiki/Local-Development):
    * [Magento Cloud DevBox](https://github.com/magento/catalog-storefront/wiki/Magento-Cloud-DevBox-for-Local-Development)
    * [DevBox from Andrii Lugoviy](https://github.com/magento/catalog-storefront/wiki/Andrii-Lugovyi-DevBox-for-Local-Development)
    * [Custom DevBox](https://github.com/magento/catalog-storefront/wiki/Custom-DevBox-for-Local-Development)
