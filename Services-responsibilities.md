@@ -13,6 +13,12 @@ However now, we have a lot of responsibilities inside one repository which simpl
 ***
 
 
+## Diagram 
+This simplified diagram highlights the main "parts" of Storefront Application (GraphQL Server and Storefront API) and responsibilities between them
+
+![image](https://user-images.githubusercontent.com/416649/91470725-b1729a80-e85a-11ea-9ea9-f62c83262363.png)
+
+
 ## Responsibilities
 ### Export API. 
 Source: https://github.com/magento/saas-export/tree/develop-storefront   
