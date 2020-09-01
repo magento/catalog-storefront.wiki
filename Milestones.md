@@ -8,7 +8,7 @@ Below the list of all un-finished work which we need to organise in milestone
 
 **Note:** all items related to GQL Coverage sections related only to SF API. The same tasks have to be done in scope of GraphQL Server part (see [diagram](https://github.com/magento/catalog-storefront/wiki/Services-responsibilities#diagram))
 
-1. Complex products & product options
+1. Complex products & product options ([design document](https://github.com/magento/architecture/pull/411/))
     1. Downloadable product
     1. Bundle product
     1. Configurable product
@@ -16,7 +16,7 @@ Below the list of all un-finished work which we need to organise in milestone
     1. Grouped product
     1. Custom Options
     1. Shopper Input (entered) options
-1. Product Variants
+1. Product Variants ([design document](https://github.com/magento/architecture/pull/411/))
 1. Url Rewrites 
 1. Product Reviews (only "GET" API)
     1. reviews
@@ -25,15 +25,15 @@ Below the list of all un-finished work which we need to organise in milestone
     1. related_products
     1. upsell_products
     1. crosssell_products
-1. Price Books
+1. Price Books ([design document](https://github.com/magento/architecture/pull/405/))
     1. special price
     1. tier prices
     1. price range
-1. Catalog (product and category) permissions
+1. Catalog (product and category) permissions ([design document](https://github.com/magento/architecture/pull/421))
 1. Media Gallery (unified approach)
 
 ### Search w/ Layered Navigation
-1. Search API
+1. Search Service ([design document](https://wiki.corp.adobe.com/pages/viewpage.action?spaceKey=EntComm&title=Search+service+phase+1))
 2. Layered Navigation
 
 ### gRPC compatibility for Storefront APIs
