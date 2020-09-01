@@ -2,6 +2,7 @@ The goal of this document:
 - provide details about the left amount of work for [Phase 1](https://github.com/magento/catalog-storefront/wiki#scope-for-phase-1)
 - create milestones 
 
+Below the list of all un-finished work which we need to organise in milestone 
 
 ### Existing Catalog GraphQL Coverage
 
