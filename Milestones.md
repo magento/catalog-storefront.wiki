@@ -17,21 +17,24 @@ Below the list of all un-finished work which we need to organise in milestone
     1. Custom Options
     1. Shopper Input (entered) options
 1. Product Variants ([design document](https://github.com/magento/architecture/pull/411/))
-1. Url Rewrites 
-1. Product Reviews (only "GET" API)
+1. Price Books ([design document](https://github.com/magento/architecture/pull/405/))
+    1. special price
+    1. tier prices
+    1. price range
+1. Catalog (product and category) permissions ([design document](https://github.com/magento/architecture/pull/421))
+1. Shared Catalogs
+1. Url Rewrites
+1. Media Gallery (unified approach)
+1. Product Reviews (only "GET" API) (https://github.com/magento/architecture/blob/master/design-documents/graph-ql/coverage/catalog/product-reviews.graphqls)
     1. reviews
     1. rating summary
 1. Linked Products 
     1. related_products
     1. upsell_products
     1. crosssell_products
-1. Price Books ([design document](https://github.com/magento/architecture/pull/405/))
-    1. special price
-    1. tier prices
-    1. price range
-1. Catalog (product and category) permissions ([design document](https://github.com/magento/architecture/pull/421))
-1. Media Gallery (unified approach)
-1. Product Compare
+1. Product Compare (https://github.com/magento/architecture/blob/master/design-documents/graph-ql/coverage/catalog/compare-list.graphqls)
+1. Staging & Preview 
+1. Option Selection Optimization (https://github.com/magento/architecture/blob/627ee5f805fd451a8962dcbb055bf18ee00c3e35/design-documents/graph-ql/coverage/catalog/configurable-options-selection.graphqls)
 
 
 ### Search w/ Layered Navigation
