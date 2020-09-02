@@ -1,12 +1,17 @@
 * [Home](https://github.com/magento/catalog-storefront/wiki)
+  * [Scopes (Milestones)](https://github.com/magento/catalog-storefront/wiki/Milestones)
 * [Onboarding](https://github.com/magento/catalog-storefront/wiki/Project-Onboarding)
    * [Repositories](https://github.com/magento/storefront-cloud-project/blob/production/.magento.env.yaml)
    * [Services responsibilities](https://github.com/magento/catalog-storefront/wiki/Services-responsibilities)
-   * [Branching strategy](https://github.com/magento/catalog-storefront/wiki/Branching-strategy)
 * [Local Development](https://github.com/magento/catalog-storefront/wiki/Local-Development):
    * [Magento Cloud DevBox](https://github.com/magento/catalog-storefront/wiki/Magento-Cloud-DevBox-for-Local-Development)
    * [DevBox from Andrii Lugoviy](https://github.com/magento/catalog-storefront/wiki/Andrii-Lugovyi-DevBox-for-Local-Development)
    * [Custom DevBox](https://github.com/magento/catalog-storefront/wiki/Custom-DevBox-for-Local-Development)
+* Project agreements 
+   * [Branching strategy](https://github.com/magento/catalog-storefront/wiki/Branching-strategy)
+   * [Code Review checklist](https://github.com/magento/catalog-storefront/wiki/Code-Review-checklist)
+   * [[GraphQL] Deprecation policy](https://github.com/magento/catalog-storefront/wiki/%5BGraphQL%5D-Deprecation-policy)
+   * [System Behavior](https://github.com/magento/catalog-storefront/wiki/Behaviors-in-Eventually-Consistent-Distributed-System)
 * [Time Off Tracking List](https://github.com/magento/catalog-storefront/wiki/Time-Off-Tracking)
 * Design Documents:
    * [Catalog Storefront Service Overview](https://github.com/magento/catalog-storefront/wiki/Catalog-Storefront-Service)
