@@ -31,6 +31,8 @@ Below the list of all un-finished work which we need to organise in milestone
     1. price range
 1. Catalog (product and category) permissions ([design document](https://github.com/magento/architecture/pull/421))
 1. Media Gallery (unified approach)
+1. Product Compare
+
 
 ### Search w/ Layered Navigation
 1. Search Service ([phase1](https://wiki.corp.adobe.com/pages/viewpage.action?spaceKey=EntComm&title=Search+service+phase+1), [design document](https://github.com/magento/architecture/pull/417))
