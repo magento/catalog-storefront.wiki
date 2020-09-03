@@ -7,6 +7,7 @@ Here is a “Code Review checklist" for the Storefront Application project that 
 - changes covered with integration/api-function tests
   - check existing coverage
   - add new coverage related to story
+  - Expected results it test verified with data from fixture
 - Backward compatibility
   - for now, only changes of existing et_schema.xml fields should be verified
   - needed changes confirmed with @Anton Kaplia
