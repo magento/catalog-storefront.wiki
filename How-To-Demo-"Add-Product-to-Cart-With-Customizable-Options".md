@@ -66,6 +66,15 @@ mutation{
     cart
     {
       id
+      items
+      {
+        id
+        quantity
+        product
+        {
+          name
+        }
+      }
     }
     user_errors
     {
