@@ -72,6 +72,7 @@ mutation{
         quantity
         product
         {
+          id
           name
         }
       }
@@ -86,7 +87,7 @@ mutation{
 ```
 ***
 ## Step #4
-Expected Result - the Product with selected customizable option is added to Cart.
+Expected Result - product with selected customizable option is added to Cart.
 
 _Exemple Response:_
 ***
