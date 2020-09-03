@@ -17,8 +17,10 @@ Problem: What options do we have to solve the problem “field X is not deprecat
 We have only 3 options here:
 
 1. analyze use-cases with PWA/ECE and
-1.1. if no real use-cases: deprecate field in GQL with prosing another approach
-1.2. if have real use-case: add field X to Storefront API
+
+   1.1. if no real use-cases: deprecate field in GQL with prosing another approach
+
+   1.2. if have real use-case: add field X to Storefront API
 2. treat field X as “deprecated” and do proxy on Monolith
 3. add field X to Storefront API
 
