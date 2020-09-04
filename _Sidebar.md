@@ -19,5 +19,9 @@
    * [Product variants and type specific options](https://github.com/magento/catalog-storefront/wiki/Product-variants-and-type-specific-options)
    * [Catalog meda tech vision](https://github.com/magento/architecture/blob/master/design-documents/media/catalog-images.md)
    * [Configuration propagation](https://github.com/magento/architecture/blob/master/design-documents/storefront/configuraiton-propagation.md)
+* QA 
+   * [Storefront Testing](https://github.com/magento/catalog-storefront/wiki/Storefront-Testing)
+* Demo 
+   * [How To Demo "Add Product with Options to Cart"](https://github.com/magento/catalog-storefront/wiki/How-To-Demo-%22Add-Product-with-Options-to-Cart%22)
 * Contacts
    * [Slack](https://magentocommeng.slack.com/archives/G0157R0PF3J)
