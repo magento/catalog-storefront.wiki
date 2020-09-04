@@ -1,6 +1,6 @@
 Here we have a list of agreements for the Alpha release in the scope of Storefront Project:
 
-## Compatibility policy 
+## Backward Compatibility policy 
 
 ### Storefront API
 Mark interfaces as "API" but communicate to customers,
