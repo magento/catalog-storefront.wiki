@@ -1,4 +1,4 @@
-### Automated Testing Approach
+### Automated Testing Approach _(early phase)_
 * We consider GQL API-functional tests as end-to-end tests for Storefront Project (not for Storefront API component itself).
 * Storefront API Component itself should be covered by unit and integration tests during development.
 * (*) Adding tests to cover integration between Storefront API Component > Message Broker > Magento Export API **is under discussion**.
