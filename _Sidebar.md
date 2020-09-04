@@ -3,10 +3,9 @@
 * [Onboarding](https://github.com/magento/catalog-storefront/wiki/Project-Onboarding)
    * [Repositories](https://github.com/magento/storefront-cloud-project/blob/production/.magento.env.yaml)
    * [Services responsibilities](https://github.com/magento/catalog-storefront/wiki/Services-responsibilities)
-* [Local Development](https://github.com/magento/catalog-storefront/wiki/Local-Development):
-   * [Magento Cloud DevBox](https://github.com/magento/catalog-storefront/wiki/Magento-Cloud-DevBox-for-Local-Development)
-   * [DevBox from Andrii Lugoviy](https://github.com/magento/catalog-storefront/wiki/Andrii-Lugovyi-DevBox-for-Local-Development)
-   * [Custom DevBox](https://github.com/magento/catalog-storefront/wiki/Custom-DevBox-for-Local-Development)
+* [Development](https://github.com/magento/catalog-storefront/wiki/Local-Development):
+   * [DevBox](https://github.com/magento/catalog-storefront/wiki/Local-Development)
+   * [Running Tests on PR](https://github.com/magento/catalog-storefront/wiki/Running-tests-on-PR)
 * Project agreements 
    * [Branching strategy](https://github.com/magento/catalog-storefront/wiki/Branching-strategy)
    * [Code Review checklist](https://github.com/magento/catalog-storefront/wiki/Code-Review-checklist)
