@@ -1,3 +1,4 @@
+UPDATE: see the latest version in https://github.com/magento/architecture/blob/6a8ab76efd17ebc03d875290ffc8e480fb48176e/design-documents/storefront/catalog/product-options-and-variants.md
 
 ## Document purpose
 
