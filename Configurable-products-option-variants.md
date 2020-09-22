@@ -3,8 +3,7 @@
 - `store` changed to `storeViewId` to have more clear naming
 - ProductVariation contains `id` and `product_id` (in current implementation id=product id, need to be fixed)
 
-
-## Configurable product variants implementation
+## Configurable product variants overview
 
 Let's assume we have configurable product [id=42] with 2 options:
 
