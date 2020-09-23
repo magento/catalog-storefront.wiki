@@ -158,8 +158,10 @@ service VariantSearchService {
 1. internal Request to get variants data for by parent id:
 `getVariants(parent_id, ...)`
 
+```
 $parentId = 42;
 $productVariantResponse = $variantService->getVariants($parentId);
+```
 
 ``
 // proto
