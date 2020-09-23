@@ -118,7 +118,7 @@ so exported `ProductVariants` will look like this:
 
 Storage has the following structure:
 
- | id                                      |  option_value_id | product_id   | parent_id
+ | id                                      |  option_value | product_id   | parent_id
  |---|----|---:|---:|
  | `configurable/42/1`  |  `42:color/Y29uZmlndXJhYmxlLzpjb2xvci1pZDovOmJsdWUtaWQ6==` | 1 | 42|
  | `configurable/42/1`  |  `42:size/Y29uZmlndXJhYmxlLzpzaXplLWlkOi86eGwtaWQ6`        | 1 | 42|
@@ -277,7 +277,7 @@ Internal Request to get variants for given values:
 
 for sample storage result of search is the following:
 
- | id                                      |  option_value_id | product_id   | parent_id
+ | id                                      |  option_value | product_id   | parent_id
  |---|----|---:|---:|
  | `configurable/42/2`  |  `42:color/Y29uZmlndXJhYmxlLzpjb2xvci1pZDovOnJlZC1pZDo=`   | 2 | 42|
  | `configurable/42/3`  |  `42:color/Y29uZmlndXJhYmxlLzpjb2xvci1pZDovOnJlZC1pZDo=`   | 3 | 42|
