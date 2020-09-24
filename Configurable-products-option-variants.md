@@ -1,3 +1,6 @@
+### design document
+https://github.com/magento/architecture/blob/4f28fde7aa0e24b6e0b834cd35591637b40f60b6/design-documents/storefront/catalog/product-options-and-variants.md#storefront-api
+
 ### catalog.proto updates:
 
 - `store` changed to `storeViewId` to have more clear naming
