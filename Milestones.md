@@ -1,4 +1,4 @@
-**Update** source or true: https://airtable.com/tbljIPtXfyyENuY7H/viw5uN7n9xF7LlUlp?blocks=hide
+**Update** source of truth: https://airtable.com/tbljIPtXfyyENuY7H/viw5uN7n9xF7LlUlp?blocks=hide
 
 The goal of this document:
 - provide details about the left amount of work for [Phase 1](https://github.com/magento/catalog-storefront/wiki#scope-for-phase-1)
