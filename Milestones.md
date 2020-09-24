@@ -34,7 +34,6 @@ Below the list of all un-finished work which we need to organise in milestone
     1. related_products
     1. upsell_products
     1. crosssell_products
-1. Product Compare (https://github.com/magento/architecture/blob/master/design-documents/graph-ql/coverage/catalog/compare-list.graphqls)
 1. Staging & Preview 
 1. Option Selection Optimization (https://github.com/magento/architecture/blob/627ee5f805fd451a8962dcbb055bf18ee00c3e35/design-documents/graph-ql/coverage/catalog/configurable-options-selection.graphqls)
 
