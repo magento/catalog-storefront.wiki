@@ -3,7 +3,6 @@ https://github.com/magento/architecture/blob/4f28fde7aa0e24b6e0b834cd35591637b40
 
 ### catalog.proto updates:
 
-- `store` changed to `storeViewId` to have more clear naming
 - ProductVariation contains `id` and `product_id` (in current implementation id=product id, need to be fixed)
 
 ## Configurable product variants overview
@@ -28,24 +27,21 @@ System has 3 simple products which reflects 3 combinations of those options (blu
 ## Saas-export part
 in `et_schema.xml` there's the following structure for ProductVariant:
 ```
-<record name="ProductVariant">
-    <field name="id" type="ID" />
-    <field name="product_id" type="ID" />
-    <field name="option_value" type="string"/>
-    <field name="parent_id" type="ID"/>
-</record>
+    <record name="ProductVariant">
+        <field name="id" type="ID" />
+        <field name="option_valuess" type="string" repeated="true" />
+        <field name="product_id" type="string"/>
+    </record>
 ```
 where
 
 `product_id` = 1,2,3 in our case
 
-`parent_id` = 42
-
 `id` (variantIdBasedOnPIM) is a unique field that describes product variant and has a specific format.
 
-`option_value` represents product option value and has a specific format.
+`option_values` represents an array of product option values and has a specific format.
 
-### Variant `id` and `option_value` generation
+### Variant `id` and `option_values` generation
 
 **`id`** (variantId) has the following format
 
@@ -76,7 +72,7 @@ in our case we have the following ids:
 `configurable/42/3` (red-l) --> variantId3BasedOnPIM
 
 
-**`option_value`** has the following format
+**`option_values`** has the following format
 
 `parent_id:option_id/optionValue.uid` where
 
@@ -110,16 +106,27 @@ so exported `ProductVariants` will look like this:
 
 | product_id   | id | feed_data    |
 |----:|:---:|----|
-| 1 | `configurable/42/1` | `{"id":"configurable/42/1","product_id": 1,"parent_id": 42,"option_value":"42:color/Y29uZmlndXJhYmxlLzpjb2xvci1pZDovOmJsdWUtaWQ6=="}` |
-| 1 | `configurable/42/1` | `{"id":"configurable/42/1","product_id": 1,"parent_id": 42,"option_value":"42:size/Y29uZmlndXJhYmxlLzpzaXplLWlkOi86eGwtaWQ6"}` |
-| 2 | `configurable/42/2` | `{"id":"configurable/42/2","product_id": 2,"parent_id": 42,"option_value":"42:color/Y29uZmlndXJhYmxlLzpjb2xvci1pZDovOnJlZC1pZDo="}` |
-| 2 | `configurable/42/2` | `{"id":"configurable/42/2","product_id": 2,"parent_id": 42,"option_value":"42:size/Y29uZmlndXJhYmxlLzpzaXplLWlkOi86eGwtaWQ6"}` |
-| 3 | `configurable/42/3` | `{"id":"configurable/42/3","product_id": 3,"parent_id": 42,"option_value":"42:color/Y29uZmlndXJhYmxlLzpjb2xvci1pZDovOnJlZC1pZDo="}` |
-| 3 | `configurable/42/3` | `{"id":"configurable/42/3","product_id": 3,"parent_id": 42,"option_value":"42:size/Y29uZmlndXJhYmxlLzpzaXplLWlkOi86bC1pZDo="}` |
+| 1 | `configurable/42/1` | `{"id":"configurable/42/1","product_id": 1,"option_values":["42:color/Y29uZmlndXJhYmxlLzpjb2xvci1pZDovOmJsdWUtaWQ6==", "42:size/Y29uZmlndXJhYmxlLzpzaXplLWlkOi86eGwtaWQ6"]}` |
+| 2 | `configurable/42/2` | `{"id":"configurable/42/2","product_id": 2,"option_values":["42:color/Y29uZmlndXJhYmxlLzpjb2xvci1pZDovOnJlZC1pZDo=", "42:size/Y29uZmlndXJhYmxlLzpzaXplLWlkOi86eGwtaWQ6"]}` |
+| 3 | `configurable/42/3` | `{"id":"configurable/42/3","product_id": 3,"option_values":["42:color/Y29uZmlndXJhYmxlLzpjb2xvci1pZDovOnJlZC1pZDo=", "42:size/Y29uZmlndXJhYmxlLzpzaXplLWlkOi86bC1pZDo="]}` |
 
 ## Storefront Application part
 
-Storage has the following structure:
+Import API (`ImportProductVariants`) should split `option_values` and save them as separate records into SF App storage.
+Parent id can be parsed from `option_values` too
+
+| product_id   | id | feed_data    |
+|----:|:---:|----|
+| 1 | `configurable/42/1` | `{"id":"configurable/42/1","product_id": 1,"parent_id": 42,"option_values":["42:color/Y29uZmlndXJhYmxlLzpjb2xvci1pZDovOmJsdWUtaWQ6==", "42:size/Y29uZmlndXJhYmxlLzpzaXplLWlkOi86eGwtaWQ6"]}` |
+becomes
+
+ | id                                      |  option_value | product_id   | parent_id
+ |---|----|---:|---:|
+ | `configurable/42/1`  |  `42:color/Y29uZmlndXJhYmxlLzpjb2xvci1pZDovOmJsdWUtaWQ6==` | 1 | 42|
+ | `configurable/42/1`  |  `42:size/Y29uZmlndXJhYmxlLzpzaXplLWlkOi86eGwtaWQ6`        | 1 | 42|
+in SF storage
+
+Imported variants looks like the following:
 
  | id                                      |  option_value | product_id   | parent_id
  |---|----|---:|---:|
@@ -131,7 +138,6 @@ Storage has the following structure:
  | `configurable/42/3`  |  `42:size/Y29uZmlndXJhYmxlLzpzaXplLWlkOi86bC1pZDo=`        | 3 | 42|
 
 ## Variant service requests.
-
 
 The `proto` scheme has the following structure for variants service
 ```
@@ -286,6 +292,5 @@ for sample storage result of search is the following:
  | `configurable/42/3`  |  `42:color/Y29uZmlndXJhYmxlLzpjb2xvci1pZDovOnJlZC1pZDo=`   | 3 | 42|
  | `configurable/42/3`  |  `42:size/Y29uZmlndXJhYmxlLzpzaXplLWlkOi86bC1pZDo=`        | 3 | 42|
 
- There's only one variant that matches both values - `configurable/42/3`, so it will be the finla result.
+ There's only one variant matches both values - `configurable/42/3`, so it will be the final result.
 
- 
