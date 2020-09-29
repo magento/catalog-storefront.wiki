@@ -267,30 +267,4 @@ As final result product variants that related to products #1 and #3.
 ]
 ```
 
-### Get exact variants for requested option values
-`rpc GetVariantsExactlyMatch (OptionSelectionRequest) returns (ProductVariantResponse)`
-
-`OptionSelectionRequest` will look like:
-```
-{
-    storeViewId: 1,
-    values: [
-        '42:size/Y29uZmlndXJhYmxlLzpzaXplLWlkOi86bC1pZDo=',
-        '42:color/Y29uZmlndXJhYmxlLzpjb2xvci1pZDovOnJlZC1pZDo='
-    ]
-}
-```
-
-Internal Request to get variants for given values:
-`getVariants(storeViewId, values)`
-
-for sample storage result of search is the following:
-
- | id                                      |  option_value | product_id   | parent_id
- |---|----|---:|---:|
- | `configurable/42/2`  |  `42:color/Y29uZmlndXJhYmxlLzpjb2xvci1pZDovOnJlZC1pZDo=`   | 2 | 42|
- | `configurable/42/3`  |  `42:color/Y29uZmlndXJhYmxlLzpjb2xvci1pZDovOnJlZC1pZDo=`   | 3 | 42|
- | `configurable/42/3`  |  `42:size/Y29uZmlndXJhYmxlLzpzaXplLWlkOi86bC1pZDo=`        | 3 | 42|
-
- There's only one variant matches both values - `configurable/42/3`, so it will be the final result.
-
+For explanation of other service refer to this document https://github.com/magento/catalog-storefront/wiki/Product-Variants-services
