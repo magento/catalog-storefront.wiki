@@ -19,7 +19,7 @@
    * [Catalog meda tech vision](https://github.com/magento/architecture/blob/master/design-documents/media/catalog-images.md)
    * [Configuration propagation](https://github.com/magento/architecture/blob/master/design-documents/storefront/configuraiton-propagation.md)
    * [Configurable product variants](https://github.com/magento/catalog-storefront/wiki/Configurable-products-option-variants)
-   
+   * [Product variants services](https://github.com/magento/catalog-storefront/wiki/Product-Variants-services)
 * QA 
    * [Storefront Testing](https://github.com/magento/catalog-storefront/wiki/Storefront-Testing)
 * Demo 
