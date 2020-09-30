@@ -7,8 +7,8 @@ However now, we have a lot of responsibilities inside one repository which simpl
 ***
 
 ## Communication rules
-- Basically we can't have a direct (on code level) call from one service (repository) to another
-- Communication between different services (communications) should be done over network protocol (REST/gRPC)
+- Basically, we can't have a direct (on code level) call from one service (repository) to another
+- Communication between different services should be done over network protocol (REST/gRPC)
 
 ***
 
